@@ -1,0 +1,97 @@
+---
+import { u } from '../config';
+const path = Astro.url.pathname;
+const nav = [
+  { href: 'productos', label: 'Productos' },
+  { href: 'como-funciona', label: 'Cómo funciona' },
+  { href: 'ayuda', label: 'Ayuda' },
+  { href: 'donde-comprar', label: 'Dónde comprar' },
+];
+const activo = (h: string) => path.includes('/' + h);
+---
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="aviso">
+  <div class="wrap aviso-in">
+    <span>Dealer ahora es <strong>Aqua Flow</strong>.</span>
+    <a href={u('nuestro-nuevo-nombre')}>Conocé más <span aria-hidden="true">→</span></a>
+  </div>
+</div>
+<header class="header" id="header">
+  <div class="wrap header-in">
+    <a class="logo" href={u()} aria-label="Aqua Flow, inicio">
+      <img src={u('brand/simbolo-azul.svg')} alt="" width="40" height="40" />
+      <img class="logo-word" src={u('brand/wordmark-azul.svg')} alt="Aqua Flow" width="104" height="40" />
+    </a>
+    <nav class="nav" aria-label="Principal">
+      {nav.map(n => <a href={u(n.href)} aria-current={activo(n.href) ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+    <div class="publicos" role="group" aria-label="Otros públicos">
+      <a href={u('profesionales')} aria-current={activo('profesionales') ? 'page' : undefined}>Para profesionales</a>
+      <a href={u('comercios')} aria-current={activo('comercios') ? 'page' : undefined}>Para comercios</a>
+    </div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+      <span></span><span></span>
+    </button>
+  </div>
+  <div class="menu-movil" id="menu-movil" hidden>
+    <nav aria-label="Principal (móvil)">
+      {nav.map(n => <a href={u(n.href)}>{n.label}</a>)}
+    </nav>
+    <div class="menu-publicos">
+      <a href={u('profesionales')}>Para profesionales <span aria-hidden="true">→</span></a>
+      <a href={u('comercios')}>Para comercios <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn')!;
+  const menu = document.getElementById('menu-movil')!;
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    btn.setAttribute('aria-label', open ? 'Abrir menú' : 'Cerrar menú');
+    menu.hidden = open;
+    document.body.classList.toggle('menu-abierto', !open);
+  });
+  const header = document.getElementById('header')!;
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+</script>
+
+<style>
+  .saltar { position: absolute; left: -9999px; top: 8px; z-index: 100; background: #fff; padding: 10px 16px; border-radius: 8px; }
+  .saltar:focus { left: 8px; }
+  .aviso { background: var(--af-azul); color: #fff; font-size: 14px; }
+  .aviso-in { display: flex; justify-content: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+  .aviso a { color: var(--af-verde-agua); font-weight: 600; text-decoration: none; }
+  .aviso a:hover { text-decoration: underline; }
+
+  .header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); transition: box-shadow .3s ease; }
+  .header.scrolled { box-shadow: 0 1px 0 var(--af-bruma); }
+  .header-in { display: flex; align-items: center; gap: 32px; height: 76px; }
+  .logo { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .logo img { height: 38px; width: auto; }
+  .logo .logo-word { height: 30px; }
+  .nav { display: none; gap: 30px; margin-right: auto; }
+  .nav a { text-decoration: none; font-weight: 500; font-size: 16px; color: var(--af-negro); padding: 6px 0; border-bottom: 2px solid transparent; }
+  .nav a:hover, .nav a[aria-current] { border-color: var(--af-verde-agua); color: var(--af-azul); }
+  .publicos { display: none; background: var(--af-hielo); border-radius: 999px; padding: 4px; }
+  .publicos a { text-decoration: none; font-size: 14px; font-weight: 600; color: var(--af-azul); padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
+  .publicos a:hover, .publicos a[aria-current] { background: var(--af-azul); color: #fff; }
+
+  .menu-btn { margin-left: auto; width: 48px; height: 48px; border: 0; background: var(--af-hielo); border-radius: 50%; display: grid; place-content: center; gap: 6px; cursor: pointer; }
+  .menu-btn span { width: 20px; height: 2px; background: var(--af-azul); border-radius: 2px; transition: transform .25s ease; }
+  .menu-btn[aria-expanded='true'] span:first-child { transform: translateY(4px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .menu-movil { border-top: 1px solid var(--af-bruma); padding: 12px var(--gutter) 28px; background: #fff; height: calc(100dvh - 76px); overflow: auto; }
+  .menu-movil nav { display: grid; }
+  .menu-movil nav a { font-size: 26px; font-weight: 600; text-decoration: none; color: var(--af-azul); padding: 14px 0; border-bottom: 1px solid var(--af-bruma); }
+  .menu-publicos { display: grid; gap: 10px; margin-top: 28px; }
+  .menu-publicos a { text-decoration: none; background: var(--af-hielo); padding: 18px 20px; border-radius: 14px; font-weight: 600; color: var(--af-azul); display: flex; justify-content: space-between; }
+
+  @media (min-width: 1100px) {
+    .nav, .publicos { display: flex; }
+    .menu-btn, .menu-movil { display: none !important; }
+  }
+</style>

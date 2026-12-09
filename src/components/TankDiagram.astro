@@ -1,0 +1,79 @@
+---
+// Ilustración simple del interior del depósito. Sin datos técnicos: solo para explicar.
+interface Props { highlight?: 'boton' | 'descarga' | 'carga' | null; numeros?: boolean; animado?: boolean; class?: string; titulo?: string; }
+const { highlight = null, numeros = true, animado = false, class: cls = '', titulo = 'Interior de un depósito de inodoro: botón, válvula de descarga y válvula de carga' } = Astro.props;
+const id = Math.random().toString(36).slice(2, 7);
+---
+<svg class:list={['tanque', cls, { 'tanque--animado': animado, ['tanque--hl-' + highlight]: highlight }]} viewBox="0 0 420 470" role="img" aria-label={titulo}>
+  <defs>
+    <clipPath id={`int-${id}`}><rect x="48" y="78" width="324" height="336" rx="26" /></clipPath>
+    <linearGradient id={`agua-${id}`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#57BCBC" stop-opacity=".55" />
+      <stop offset="1" stop-color="#336283" stop-opacity=".35" />
+    </linearGradient>
+  </defs>
+
+  <!-- caño de entrada y salida -->
+  <path d="M110 418 V462" stroke="#9aa6b8" stroke-width="14" stroke-linecap="round" />
+  <path d="M250 418 V462" stroke="#9aa6b8" stroke-width="26" stroke-linecap="round" />
+
+  <!-- cuerpo -->
+  <rect x="40" y="70" width="340" height="352" rx="32" fill="#fff" stroke="#151754" stroke-width="5" />
+
+  <!-- agua -->
+  <g clip-path={`url(#int-${id})`}>
+    <g class="agua">
+      <path d="M40 182 C 90 170, 130 194, 180 182 S 270 170, 320 182 S 380 194, 400 182 V430 H40 Z" fill={`url(#agua-${id})`} />
+      <path d="M40 182 C 90 170, 130 194, 180 182 S 270 170, 320 182 S 380 194, 400 182" fill="none" stroke="#57BCBC" stroke-width="3" />
+    </g>
+  </g>
+
+  <!-- válvula de carga (izquierda) -->
+  <g class="pieza pieza-carga">
+    <rect x="100" y="140" width="20" height="282" rx="6" fill="#282828" />
+    <rect x="80" y="224" width="60" height="70" rx="12" fill="#3b3f52" />
+    <rect x="86" y="122" width="48" height="30" rx="10" fill="#282828" />
+    <path d="M134 137 h26" stroke="#282828" stroke-width="6" stroke-linecap="round" />
+  </g>
+
+  <!-- válvula de descarga (centro) -->
+  <g class="pieza pieza-descarga">
+    <rect x="226" y="142" width="48" height="236" rx="10" fill="#e6ecf2" stroke="#151754" stroke-width="4" />
+    <rect x="290" y="118" width="16" height="260" rx="6" fill="#e6ecf2" stroke="#151754" stroke-width="3" />
+    <path d="M206 392 h88" stroke="#151754" stroke-width="16" stroke-linecap="round" />
+    <path d="M216 378 h68 v14 h-68z" fill="#57BCBC" />
+    <path d="M250 142 V62" stroke="#151754" stroke-width="3" stroke-dasharray="5 5" />
+  </g>
+
+  <!-- tapa y botón -->
+  <rect x="26" y="50" width="368" height="30" rx="12" fill="#151754" />
+  <g class="pieza pieza-boton">
+    <rect x="216" y="30" width="68" height="24" rx="12" fill="#fff" stroke="#151754" stroke-width="4" />
+    <path d="M250 32 V52" stroke="#151754" stroke-width="3" />
+  </g>
+
+  {numeros && (
+    <g class="numeros" font-family="Archivo, sans-serif" font-weight="900" font-size="17" text-anchor="middle">
+      <g><circle cx="330" cy="38" r="20" fill="#57BCBC" /><text x="330" y="44" fill="#151754">1</text></g>
+      <path d="M310 40 H292" stroke="#57BCBC" stroke-width="3" />
+      <g><circle cx="342" cy="300" r="20" fill="#57BCBC" /><text x="342" y="306" fill="#151754">2</text></g>
+      <path d="M322 300 H306" stroke="#57BCBC" stroke-width="3" />
+      <g><circle cx="168" cy="262" r="20" fill="#57BCBC" /><text x="168" y="268" fill="#151754">3</text></g>
+      <path d="M148 262 H140" stroke="#57BCBC" stroke-width="3" />
+    </g>
+  )}
+</svg>
+
+<style>
+  .tanque { width: 100%; height: auto; overflow: visible; }
+  .pieza { transition: opacity .4s ease; }
+  .tanque--hl-boton .pieza:not(.pieza-boton),
+  .tanque--hl-descarga .pieza:not(.pieza-descarga),
+  .tanque--hl-carga .pieza:not(.pieza-carga) { opacity: .22; }
+  .tanque--animado .agua { animation: vaciar 9s ease-in-out infinite; }
+  @keyframes vaciar {
+    0%, 12% { transform: translateY(0); }
+    32%, 44% { transform: translateY(205px); }
+    80%, 100% { transform: translateY(0); }
+  }
+</style>

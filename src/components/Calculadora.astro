@@ -1,0 +1,81 @@
+---
+// Calculadora de ahorro. Supuestos de demo: validar con respaldo técnico oficial.
+interface Props { compacta?: boolean; }
+const { compacta = false } = Astro.props;
+---
+<div class:list={['calc', { 'calc--compacta': compacta }]} data-calc>
+  <div class="calc-campos">
+    <div class="calc-campo">
+      <label for={compacta ? 'c-personas-h' : 'c-personas'}>Personas en casa</label>
+      <div class="calc-ctrl">
+        <input type="range" min="1" max="8" value="4" id={compacta ? 'c-personas-h' : 'c-personas'} data-personas />
+        <output data-out-personas>4</output>
+      </div>
+    </div>
+    {!compacta && (
+      <>
+        <div class="calc-campo">
+          <label for="c-usos">Descargas por persona por día</label>
+          <div class="calc-ctrl">
+            <input type="range" min="2" max="10" value="5" id="c-usos" data-usos />
+            <output data-out-usos>5</output>
+          </div>
+        </div>
+        <div class="calc-campo">
+          <label for="c-litros">Litros que usa tu depósito hoy por descarga</label>
+          <div class="calc-ctrl">
+            <input type="range" min="6" max="14" value="9" id="c-litros" data-litros />
+            <output data-out-litros>9 L</output>
+          </div>
+        </div>
+      </>
+    )}
+  </div>
+  <div class="calc-res" aria-live="polite">
+    <p class="calc-k">Podrías ahorrar hasta</p>
+    <p class="calc-num cifra"><span data-res>32.850</span><small> litros</small></p>
+    <p class="calc-k">por año. Son unas <strong data-duchas>410</strong> duchas.</p>
+  </div>
+  <p class="calc-nota"><span class="validar">Validar supuestos</span> Cálculo estimado: descargas por día × litros × 365 × 50 % (máximo de ahorro). Ducha de 8 minutos ≈ 80 L.</p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-calc]').forEach(el => {
+    const q = <T extends Element>(s: string) => el.querySelector<T>(s);
+    const per = q<HTMLInputElement>('[data-personas]')!;
+    const usos = q<HTMLInputElement>('[data-usos]');
+    const lit = q<HTMLInputElement>('[data-litros]');
+    const fmt = new Intl.NumberFormat('es-AR');
+    const calc = () => {
+      const p = +per.value, u = usos ? +usos.value : 5, l = lit ? +lit.value : 9;
+      const ahorro = Math.round(p * u * l * 365 * 0.5);
+      q('[data-out-personas]')!.textContent = String(p);
+      if (usos) q('[data-out-usos]')!.textContent = String(u);
+      if (lit) q('[data-out-litros]')!.textContent = l + ' L';
+      q('[data-res]')!.textContent = fmt.format(ahorro);
+      q('[data-duchas]')!.textContent = fmt.format(Math.round(ahorro / 80));
+      el.querySelectorAll<HTMLInputElement>('input[type=range]').forEach(r => {
+        const pct = ((+r.value - +r.min) / (+r.max - +r.min)) * 100;
+        r.style.setProperty('--pct', pct + '%');
+      });
+    };
+    el.addEventListener('input', calc); calc();
+  });
+</script>
+
+<style>
+  .calc { display: grid; gap: 32px; }
+  .calc-campos { display: grid; gap: 26px; }
+  .calc-campo label { display: block; font-weight: 600; font-size: 16px; margin-bottom: 10px; }
+  .calc-ctrl { display: flex; align-items: center; gap: 18px; }
+  .calc-ctrl output { min-width: 56px; font-weight: 700; font-size: 22px; color: var(--af-azul); text-align: right; }
+  input[type=range] { flex: 1; appearance: none; -webkit-appearance: none; height: 8px; border-radius: 8px; background: linear-gradient(90deg, var(--af-azul) var(--pct, 50%), #d4dce6 var(--pct, 50%)); cursor: pointer; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 3px solid var(--af-azul); box-shadow: 0 4px 12px rgba(21,23,84,.25); }
+  input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 3px solid var(--af-azul); }
+  .calc-res { background: var(--af-azul); color: #fff; border-radius: var(--radius); padding: 32px; }
+  .calc-k { margin: 0; color: rgba(255,255,255,.85); }
+  .calc-num { font-size: clamp(48px, 7vw, 84px); margin: 10px 0; color: #fff; }
+  .calc-num small { font-family: var(--font); font-weight: 600; font-size: 20px; letter-spacing: 0; text-transform: none; }
+  .calc-nota { font-size: 14px; color: var(--af-gris); margin: 0; }
+  @media (min-width: 900px) { .calc:not(.calc--compacta) { grid-template-columns: 1fr 1fr; align-items: center; } .calc-nota { grid-column: 1 / -1; } }
+</style>

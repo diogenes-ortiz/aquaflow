@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.astro/
+# Fuentes internas del relevamiento (incluyen notas no publicables)
+scripts/fuente-*.json

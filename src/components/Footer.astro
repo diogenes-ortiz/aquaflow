@@ -1,0 +1,64 @@
+---
+import { u, SITE } from '../config';
+import Waves from './Waves.astro';
+const cols = [
+  { titulo: 'Productos', links: [
+    ['Todos los productos', 'productos'], ['Válvulas de descarga', 'productos?cat=valvulas-descarga'],
+    ['Válvulas de carga', 'productos?cat=valvulas-admision'], ['Kits Línea Aqua', 'productos?cat=linea-aqua'], ['Dónde comprar', 'donde-comprar'] ] },
+  { titulo: 'Ayuda', links: [
+    ['¿Qué le pasa a tu inodoro?', 'ayuda'], ['Cómo funciona el depósito', 'como-funciona'],
+    ['Calculadora de ahorro', 'como-funciona#calculadora'], ['Contacto', 'contacto'] ] },
+  { titulo: 'Empresa', links: [
+    ['Nuestro nuevo nombre', 'nuestro-nuevo-nombre'], ['Fabricación', 'fabricacion'],
+    ['Para profesionales', 'profesionales'], ['Para comercios', 'comercios'] ] },
+];
+---
+<footer class="footer section--azul">
+  <Waves opacity={0.05} animate={false} />
+  <div class="wrap">
+    <div class="top">
+      <div class="marca">
+        <img src={u('brand/aquaflow-isologo-blanco.svg')} alt="Aqua Flow — Water saving, eco friendly" width="150" height="143" loading="lazy" />
+        <p>Antes Dealer. Mismo producto, misma planta, mismo equipo.</p>
+      </div>
+      {cols.map(c => (
+        <div class="col">
+          <h2>{c.titulo}</h2>
+          <ul>{c.links.map(([t, h]) => <li><a href={u(h)}>{t}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <div class="bottom">
+      <p>© {new Date().getFullYear()} Aqua Flow · Hecho en {SITE.ciudad}, Argentina</p>
+      <p class="demo">Demo de diseño · contenidos a validar <button class="toggle-validar" type="button">Ocultar marcas [VALIDAR]</button></p>
+    </div>
+  </div>
+</footer>
+<script>
+  const b = document.querySelector<HTMLButtonElement>('.toggle-validar');
+  const key = 'af-sin-validar';
+  const set = (on: boolean) => {
+    document.body.classList.toggle('sin-validar', on);
+    if (b) b.textContent = on ? 'Mostrar marcas [VALIDAR]' : 'Ocultar marcas [VALIDAR]';
+  };
+  try { set(localStorage.getItem(key) === '1'); } catch {}
+  b?.addEventListener('click', () => {
+    const on = !document.body.classList.contains('sin-validar');
+    set(on); try { localStorage.setItem(key, on ? '1' : '0'); } catch {}
+  });
+</script>
+<style>
+  .footer { position: relative; overflow: hidden; padding: 96px 0 40px; }
+  .top { display: grid; gap: 48px; grid-template-columns: 1fr 1fr; position: relative; }
+  .marca { grid-column: 1 / -1; }
+  .marca img { width: 130px; height: auto; }
+  .marca p { color: rgba(255,255,255,.75); max-width: 26ch; margin: 24px 0 0; }
+  .col h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--af-verde-agua); font-weight: 600; margin-bottom: 18px; }
+  .col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .col a { color: #fff; text-decoration: none; font-size: 16px; opacity: .88; }
+  .col a:hover { opacity: 1; text-decoration: underline; }
+  .bottom { position: relative; margin-top: 72px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.14); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: rgba(255,255,255,.7); }
+  .bottom p { margin: 0; }
+  .toggle-validar { background: none; border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 999px; padding: 4px 12px; margin-left: 8px; cursor: pointer; font-size: 13px; }
+  @media (min-width: 900px) { .top { grid-template-columns: 1.4fr 1fr 1fr 1fr; } .marca { grid-column: auto; } }
+</style>

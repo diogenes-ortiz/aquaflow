@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icono from '../components/Icono.astro';
+import { u, SITE } from '../config';
+---
+<Layout title="Contacto" description="Escribinos: consultas de productos, ayuda con tu inodoro, comercios y desarrollo para marcas.">
+  <section class="page-head section--hielo">
+    <div class="wrap">
+      <p class="eyebrow">Contacto</p>
+      <h1 class="h1">Hablemos.</h1>
+      <p class="lead">Contanos qué necesitás. Si es un problema con tu inodoro, mandanos una foto del depósito por dentro.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap ct">
+      <form class="form" onsubmit="event.preventDefault(); this.innerHTML='<p class=&quot;ok&quot;>¡Gracias! Te respondemos a la brevedad.</p>'">
+        <div class="campo">
+          <label for="motivo">Motivo</label>
+          <select id="motivo">
+            <option value="ayuda">Tengo un problema con mi inodoro</option>
+            <option value="producto">Consulta sobre un producto</option>
+            <option value="comercio">Soy comercio o distribuidor</option>
+            <option value="profesional">Soy instalador</option>
+            <option value="oem">Desarrollo para mi marca (OEM)</option>
+          </select>
+        </div>
+        <div class="dos">
+          <div class="campo"><label for="n">Nombre</label><input id="n" required autocomplete="name" /></div>
+          <div class="campo"><label for="e">Email</label><input id="e" type="email" required autocomplete="email" /></div>
+        </div>
+        <div class="campo"><label for="m">Mensaje</label><textarea id="m" rows="5" required></textarea></div>
+        <button class="btn btn--primario">Enviar</button>
+        <p class="form-nota">Formulario de demo: no envía datos.</p>
+      </form>
+      <aside class="datos">
+        <a class="dato" href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener"><Icono name="chat" size={28} /><span><strong>WhatsApp</strong><br />{SITE.telefono}</span></a>
+        <a class="dato" href={`mailto:${SITE.email}`}><Icono name="online" size={28} /><span><strong>Email</strong><br />{SITE.email}</span></a>
+        <div class="dato"><Icono name="tienda" size={28} /><span><strong>Planta</strong><br />{SITE.ciudad}</span></div>
+        <p><span class="validar">Datos de contacto a confirmar</span></p>
+        <a class="link" href={u('ayuda')}>Antes de escribir, probá el diagnóstico</a>
+      </aside>
+    </div>
+  </section>
+</Layout>
+<script>
+  const m = new URLSearchParams(location.search).get('motivo');
+  const s = document.getElementById('motivo') as HTMLSelectElement | null;
+  if (m && s) s.value = m;
+</script>
+<style>
+  .ct { display: grid; gap: 56px; align-items: start; }
+  .form { display: grid; gap: 20px; }
+  .dos { display: grid; gap: 20px; }
+  @media (min-width: 640px) { .dos { grid-template-columns: 1fr 1fr; } }
+  .form-nota { font-size: 14px; color: var(--af-gris); margin: 0; }
+  .form :global(.ok) { font-size: 22px; font-weight: 600; color: var(--af-azul); }
+  .datos { display: grid; gap: 22px; background: var(--af-hielo); border-radius: var(--radius); padding: 32px; }
+  .dato { display: flex; gap: 16px; align-items: flex-start; color: var(--af-azul); text-decoration: none; }
+  .dato span { color: var(--af-negro); }
+  .datos p { margin: 0; }
+  @media (min-width: 960px) { .ct { grid-template-columns: 1.5fr 1fr; gap: 80px; } }
+</style>

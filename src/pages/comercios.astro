@@ -1,0 +1,117 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Waves from '../components/Waves.astro';
+import Icono from '../components/Icono.astro';
+import { u } from '../config';
+import { todos, categorias, nombreCorto } from '../data/catalogo';
+const core = todos.filter(p => p.core);
+const kit = [
+  { t: 'Cartel “Antes Dealer”', d: 'Para mostrador y vidriera: explica el cambio en una línea.' },
+  { t: 'Tabla de equivalencias', d: 'Códigos Dealer y Aqua Flow, lado a lado.' },
+  { t: 'Material para redes', d: 'Posteos e historias listos para compartir.' },
+  { t: 'Fotos de producto', d: 'Imágenes en alta para tu web o tu tienda online.' },
+];
+---
+<Layout title="Para comercios" description="Para distribuidores y comercios: catálogo con códigos, kit de transición Dealer → Aqua Flow y contacto comercial.">
+  <section class="page-head section--azul">
+    <Waves opacity={0.06} size={150} fade />
+    <div class="wrap on-dark head">
+      <p class="eyebrow">Para comercios</p>
+      <h1 class="h1">Lo que tus<br />clientes piden.</h1>
+      <p class="lead">Catálogo con códigos, material para el cambio de nombre y un contacto comercial directo.</p>
+      <div class="acciones">
+        <a class="btn btn--agua" href="#contacto-comercial">Hablar con un comercial <span class="flecha" aria-hidden="true">→</span></a>
+        <a class="btn btn--borde" href="#catalogo">Ver catálogo con códigos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Kit de transición</p>
+      <h2 class="h2">Dealer ahora es Aqua Flow.<br />Te ayudamos a contarlo.</h2>
+      <div class="grid grid-4 kit">
+        {kit.map(k => (
+          <div class="card k">
+            <span class="k-ico"><Icono name="caja" size={30} /></span>
+            <h3 class="h3">{k.t}</h3>
+            <p>{k.d}</p>
+            <span class="validar">A producir</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--hielo" id="catalogo">
+    <div class="wrap">
+      <div class="cat-h">
+        <div>
+          <p class="eyebrow">Catálogo</p>
+          <h2 class="h2">{core.length} productos, mismos códigos.</h2>
+        </div>
+        <button class="btn btn--primario" type="button" onclick="window.print()">Imprimir lista</button>
+      </div>
+      {categorias.filter(c => c.id !== 'bano').map(c => (
+        <details class="cat" open={c.id === 'valvulas-descarga'}>
+          <summary><span>{c.nombre}</span><span class="cnt">{core.filter(p => p.categoria === c.id).length}</span></summary>
+          <table>
+            <thead><tr><th scope="col">Código</th><th scope="col">Producto</th><th scope="col">Línea</th></tr></thead>
+            <tbody>
+              {core.filter(p => p.categoria === c.id).map(p => (
+                <tr><td>{p.codigo}</td><td><a href={u(`productos/${p.slug}`)}>{nombreCorto(p)}</a></td><td>{p.linea ?? '—'}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="contacto-comercial">
+    <div class="wrap cc">
+      <div>
+        <p class="eyebrow">Contacto comercial</p>
+        <h2 class="h2">Sumá Aqua Flow a tu comercio.</h2>
+        <p class="lead">Contanos dónde estás y qué vendés. Un comercial te contacta con condiciones y el distribuidor de tu zona.</p>
+      </div>
+      <form class="card form" onsubmit="event.preventDefault(); this.innerHTML='<p class=&quot;ok&quot;>¡Gracias! Un comercial te va a contactar.</p>'">
+        <div class="campo"><label for="cn">Nombre del comercio</label><input id="cn" required /></div>
+        <div class="campo"><label for="cl">Localidad</label><input id="cl" required /></div>
+        <div class="campo"><label for="ct">Rubro</label>
+          <select id="ct"><option>Sanitarios</option><option>Ferretería</option><option>Corralón</option><option>Distribuidor mayorista</option><option>Otro</option></select>
+        </div>
+        <div class="campo"><label for="ce">Email o WhatsApp</label><input id="ce" required /></div>
+        <button class="btn btn--primario">Enviar</button>
+        <p class="form-nota">Formulario de demo: no envía datos.</p>
+      </form>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .head { position: relative; }
+  .kit { margin-top: 48px; }
+  .k { display: grid; gap: 10px; align-content: start; justify-items: start; }
+  .k-ico { width: 60px; height: 60px; border-radius: 16px; background: var(--af-hielo); color: var(--af-azul); display: grid; place-items: center; margin-bottom: 6px; }
+  .k p { margin: 0; color: var(--af-gris); }
+  .cat-h { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: end; margin-bottom: 36px; }
+  .cat { background: #fff; border-radius: var(--radius-s); margin-top: 10px; overflow: hidden; }
+  .cat summary { cursor: pointer; padding: 20px 24px; font-weight: 600; font-size: 19px; display: flex; justify-content: space-between; color: var(--af-azul); list-style: none; }
+  .cat summary::-webkit-details-marker { display: none; }
+  .cat summary::after { content: '+'; font-size: 24px; line-height: 1; margin-left: 16px; }
+  .cat[open] summary::after { content: '–'; }
+  .cnt { margin-left: auto; color: var(--af-gris); font-weight: 500; }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th { text-align: left; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--af-gris); font-weight: 600; padding: 10px 24px; border-top: 1px solid var(--af-bruma); }
+  td { padding: 12px 24px; border-top: 1px solid var(--af-bruma); vertical-align: top; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  td a { color: var(--af-negro); }
+  td:last-child { color: var(--af-gris); white-space: nowrap; }
+  @media (max-width: 640px) { th:last-child, td:last-child { display: none; } th, td { padding: 10px 16px; } }
+  .cc { display: grid; gap: 40px; align-items: center; }
+  .form { display: grid; gap: 18px; }
+  .form-nota { font-size: 14px; color: var(--af-gris); margin: 0; }
+  .form :global(.ok) { font-size: 20px; font-weight: 600; color: var(--af-azul); margin: 0; }
+  @media (min-width: 960px) { .cc { grid-template-columns: 1.1fr 1fr; gap: 80px; } }
+</style>

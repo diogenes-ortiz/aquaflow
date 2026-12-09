@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { u } from '../config';
+---
+<Layout title="Página no encontrada">
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Error 404</p>
+      <h1 class="h1">Esta página<br />se fue por el caño.</h1>
+      <p class="lead">Puede que el link sea del sitio anterior de Dealer. Probá desde acá:</p>
+      <div class="acciones">
+        <a class="btn btn--primario" href={u('productos')}>Ver productos</a>
+        <a class="btn btn--borde" href={u('ayuda')}>Ayuda</a>
+        <a class="btn btn--borde" href={u()}>Inicio</a>
+      </div>
+    </div>
+  </section>
+</Layout>

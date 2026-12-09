@@ -1,0 +1,117 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TankDiagram from '../components/TankDiagram.astro';
+import Calculadora from '../components/Calculadora.astro';
+import ProductImg from '../components/ProductImg.astro';
+import Waves from '../components/Waves.astro';
+import { u } from '../config';
+import { porCodigo } from '../data/catalogo';
+
+const piezas = [
+  { id: 'boton', n: 1, nombre: 'El botón', sub: 'Accionamiento', texto: 'Es lo único que ves. Puede ir arriba, al costado o ser una palanca. En los de doble descarga, el chico larga menos agua y el grande, la descarga completa.', p: porCodigo('420232')! },
+  { id: 'descarga', n: 2, nombre: 'La válvula de descarga', sub: 'Deja salir el agua', texto: 'Cuando apretás, se levanta y el agua baja a la taza. Cuando cierra bien, no se pierde ni una gota. Si el sello se gasta, aparece el clásico hilo de agua.', p: porCodigo('430562')! },
+  { id: 'carga', n: 3, nombre: 'La válvula de carga', sub: 'Vuelve a llenar', texto: 'Llena el depósito después de cada descarga y corta cuando llega al nivel justo. Las modernas son compactas, rápidas y silenciosas.', p: porCodigo('417023')! },
+];
+---
+<Layout title="Cómo funciona el depósito" description="El depósito del inodoro por dentro: qué hace cada pieza, por qué se pierde agua y cuánto podés ahorrar con doble descarga.">
+  <section class="page-head section--azul">
+    <Waves opacity={0.06} size={150} fade />
+    <div class="wrap head on-dark">
+      <div>
+        <p class="eyebrow">Cómo funciona</p>
+        <h1 class="h1">El depósito,<br />por dentro.</h1>
+        <p class="lead">Tres piezas hacen todo el trabajo. Conocerlas es la mitad del arreglo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap expl">
+      <div class="expl-ilu">
+        <div class="sticky">
+          <TankDiagram class="tank-js" />
+          <p class="ilu-nota">Tocá cada pieza para verla</p>
+        </div>
+      </div>
+      <ol class="piezas">
+        {piezas.map(x => (
+          <li class="pieza" data-pieza={x.id} tabindex="0">
+            <span class="paso-num">{x.n}</span>
+            <div>
+              <p class="pieza-sub">{x.sub}</p>
+              <h2 class="h3">{x.nombre}</h2>
+              <p>{x.texto}</p>
+              <a class="pieza-prod" href={u(`productos/${x.p.slug}`)}>
+                <ProductImg file={x.p.imagen} alt="" width={120} />
+                Ver {x.p.linea ?? 'accionamientos'} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--hielo">
+    <div class="wrap">
+      <p class="eyebrow">Por qué ahorra</p>
+      <h2 class="h2">No toda descarga necesita<br />todo el depósito.</h2>
+      <div class="grid grid-3 porque">
+        <div class="card"><p class="cifra c">2</p><h3 class="h3">botones</h3><p>Uno para descarga corta y otro para completa. La mayoría de las veces alcanza con la corta.</p></div>
+        <div class="card"><p class="cifra c">0</p><h3 class="h3">pérdidas</h3><p>Una válvula que cierra bien evita el goteo silencioso, que puede gastar cientos de litros por día.</p></div>
+        <div class="card"><p class="cifra c">50<span>%</span></p><h3 class="h3">menos agua</h3><p>Hasta la mitad de agua en cada descarga, según el uso. <span class="validar">Respaldo técnico</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="calculadora">
+    <div class="wrap">
+      <p class="eyebrow">Calculadora</p>
+      <h2 class="h2">¿Cuánta agua<br />podés ahorrar?</h2>
+      <div class="calc-box"><Calculadora /></div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const svg = document.querySelector('.tank-js');
+  const items = [...document.querySelectorAll<HTMLElement>('[data-pieza]')];
+  const set = (id: string | null) => {
+    if (!svg) return;
+    svg.classList.remove('tanque--hl-boton', 'tanque--hl-descarga', 'tanque--hl-carga');
+    if (id) svg.classList.add('tanque--hl-' + id);
+    items.forEach(i => i.classList.toggle('activa', i.dataset.pieza === id));
+  };
+  items.forEach(i => {
+    i.addEventListener('mouseenter', () => set(i.dataset.pieza!));
+    i.addEventListener('focus', () => set(i.dataset.pieza!));
+    i.addEventListener('click', () => set(i.dataset.pieza!));
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && set((e.target as HTMLElement).dataset.pieza!)), { rootMargin: '-45% 0px -45% 0px' });
+  items.forEach(i => io.observe(i));
+</script>
+
+<style>
+  .head { position: relative; }
+  .expl { display: grid; gap: 40px; }
+  .expl-ilu .sticky { max-width: 420px; margin: 0 auto; }
+  .ilu-nota { text-align: center; color: var(--af-gris); font-size: 15px; margin-top: 12px; }
+  .piezas { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; }
+  .pieza { display: grid; grid-template-columns: 52px 1fr; gap: 22px; padding: 28px; border-radius: var(--radius); border: 1.5px solid transparent; transition: border-color .3s ease, background .3s ease; cursor: pointer; }
+  .pieza.activa { background: var(--af-hielo); border-color: var(--af-bruma); }
+  .pieza-sub { margin: 0 0 4px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--af-azul-medio); }
+  .pieza p:not(.pieza-sub) { color: var(--af-gris); margin: 10px 0 18px; }
+  .pieza-prod { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 15px; color: var(--af-azul); background: #fff; border: 1px solid var(--af-bruma); border-radius: 999px; padding: 6px 18px 6px 6px; }
+  .pieza-prod :global(img) { width: 40px; height: 40px; object-fit: contain; border-radius: 50%; background: var(--af-hielo); padding: 4px; mix-blend-mode: multiply; }
+  @media (min-width: 960px) {
+    .expl { grid-template-columns: 1fr 1fr; gap: 96px; }
+    .expl-ilu .sticky { position: sticky; top: 120px; }
+    .piezas { padding: 10vh 0; gap: 22vh; }
+  }
+  .porque { margin-top: 56px; }
+  .porque .card { display: grid; gap: 6px; align-content: start; }
+  .porque .c { font-size: 96px; color: var(--af-azul); margin: 0 0 8px; }
+  .porque .c span { font-size: .5em; color: var(--af-verde-agua); vertical-align: top; }
+  .porque p:not(.c) { color: var(--af-gris); margin: 6px 0 0; }
+  .calc-box { margin-top: 48px; background: var(--af-hielo); border-radius: var(--radius); padding: clamp(24px, 4vw, 48px); }
+</style>

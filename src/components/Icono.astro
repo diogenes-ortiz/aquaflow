@@ -1,0 +1,22 @@
+---
+interface Props { name: string; size?: number; }
+const { name, size = 44 } = Astro.props;
+const paths: Record<string, string> = {
+  'pierde-agua': '<path d="M24 6c6 8 12 14 12 21a12 12 0 0 1-24 0c0-7 6-13 12-21z"/><path d="M19 29a5 5 0 0 0 5 5"/>',
+  'no-para-de-cargar': '<path d="M38 20a14 14 0 0 0-26-4"/><path d="M10 8v8h8"/><path d="M10 28a14 14 0 0 0 26 4"/><path d="M38 40v-8h-8"/>',
+  'descarga-debil': '<path d="M6 30c4-3 8-3 12 0s8 3 12 0 8-3 12 0"/><path d="M24 8v12"/><path d="M19 15l5 5 5-5"/>',
+  'hace-ruido': '<path d="M8 19v10h7l9 8V11l-9 8z"/><path d="M31 18a8 8 0 0 1 0 12"/><path d="M36 13a15 15 0 0 1 0 22"/>',
+  'tarda-en-cargar': '<circle cx="24" cy="26" r="15"/><path d="M24 18v8l5 4"/><path d="M19 6h10"/>',
+  'boton-no-funciona': '<rect x="10" y="16" width="28" height="16" rx="8"/><path d="M24 16v16"/><path d="M14 40l20-32"/>',
+  'flecha': '<path d="M10 24h28"/><path d="M28 14l10 10-10 10"/>',
+  'tienda': '<path d="M8 18l3-9h26l3 9"/><path d="M8 18h32v4a5 5 0 0 1-10 0 5 5 0 0 1-12 0 5 5 0 0 1-10 0z"/><path d="M11 26v14h26V26"/><path d="M20 40v-8h8v8"/>',
+  'online': '<rect x="6" y="9" width="36" height="24" rx="3"/><path d="M16 40h16"/><path d="M24 33v7"/><path d="M17 21l5 5 9-9"/>',
+  'descarga-archivo': '<path d="M24 8v22"/><path d="M15 21l9 9 9-9"/><path d="M8 34v6h32v-6"/>',
+  'video': '<rect x="6" y="12" width="26" height="24" rx="4"/><path d="M32 21l10-6v18l-10-6z"/>',
+  'tuerca': '<path d="M24 6l15.6 9v18L24 42 8.4 33V15z"/><circle cx="24" cy="24" r="6"/>',
+  'caja': '<path d="M6 14l18-8 18 8v20l-18 8-18-8z"/><path d="M6 14l18 8 18-8"/><path d="M24 22v20"/>',
+  'chat': '<path d="M8 10h32v22H20l-8 7v-7H8z"/>',
+  'check': '<path d="M10 25l9 9 19-20"/>',
+};
+---
+<svg width={size} height={size} viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={paths[name] ?? ''} />

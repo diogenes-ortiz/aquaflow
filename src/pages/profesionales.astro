@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Waves from '../components/Waves.astro';
+import Icono from '../components/Icono.astro';
+import ProductImg from '../components/ProductImg.astro';
+import { u, SITE } from '../config';
+import { todos, nombreCorto } from '../data/catalogo';
+const fichas = todos.filter(p => p.destacado && p.core).slice(0, 8);
+const recursos = [
+  { ico: 'descarga-archivo', t: 'Fichas técnicas y manuales', d: 'Todos los manuales de instalación en PDF, por código.' },
+  { ico: 'tuerca', t: 'Compatibilidades', d: 'Qué válvula va en cada depósito y con qué accionamiento.' },
+  { ico: 'video', t: 'Videos de instalación', d: 'Paso a paso cortos para cada línea.' },
+  { ico: 'chat', t: 'Soporte técnico directo', d: 'Un canal de WhatsApp para consultas de obra.' },
+];
+---
+<Layout title="Para profesionales" description="Recursos para instaladores y plomeros: fichas técnicas, compatibilidades, manuales, videos y soporte técnico.">
+  <section class="page-head section--azul">
+    <Waves opacity={0.06} size={150} fade />
+    <div class="wrap on-dark head">
+      <p class="eyebrow">Para profesionales</p>
+      <h1 class="h1">Menos vueltas<br />en cada obra.</h1>
+      <p class="lead">Fichas, compatibilidades y soporte para instaladores y plomeros.</p>
+      <div class="acciones">
+        <a class="btn btn--agua" href="#descargas">Ir a descargas <span class="flecha" aria-hidden="true">→</span></a>
+        <a class="btn btn--borde" href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">Soporte por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid-4">
+        {recursos.map(r => (
+          <div class="card rec">
+            <span class="rec-ico"><Icono name={r.ico} size={32} /></span>
+            <h2 class="h3">{r.t}</h2>
+            <p>{r.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--hielo" id="descargas">
+    <div class="wrap">
+      <p class="eyebrow">Descargas</p>
+      <h2 class="h2">Manuales de instalación</h2>
+      <ul class="tabla">
+        {fichas.map(p => (
+          <li>
+            <ProductImg file={p.imagen} alt="" width={120} />
+            <div class="t-n"><strong>{p.linea ?? nombreCorto(p)}</strong><span>{nombreCorto(p)}</span></div>
+            <span class="t-c">Cód. {p.codigo}</span>
+            <a class="t-d" href={p.manualPdf} target="_blank" rel="noopener"><Icono name="descarga-archivo" size={22} /> PDF</a>
+          </li>
+        ))}
+      </ul>
+      <p class="mas"><a class="link" href={u('productos')}>Ver todos los productos</a> <span class="validar">Revisar manuales faltantes</span></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap club">
+      <div>
+        <p class="eyebrow">Programa para instaladores</p>
+        <h2 class="h2">Sumate a la red de instaladores Aqua Flow.</h2>
+        <p class="lead">Capacitaciones, novedades antes que nadie y presencia en nuestro buscador de instaladores. <span class="validar">Propuesta</span></p>
+      </div>
+      <form class="card form" onsubmit="event.preventDefault(); this.innerHTML='<p class=&quot;ok&quot;>¡Gracias! Te vamos a escribir pronto.</p>'">
+        <div class="campo"><label for="pn">Nombre</label><input id="pn" required /></div>
+        <div class="campo"><label for="pz">Zona de trabajo</label><input id="pz" placeholder="Ej.: Zona sur, GBA" required /></div>
+        <div class="campo"><label for="pt">WhatsApp</label><input id="pt" type="tel" required /></div>
+        <button class="btn btn--primario">Quiero sumarme</button>
+        <p class="form-nota">Formulario de demo: no envía datos.</p>
+      </form>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .head { position: relative; }
+  .rec { display: grid; gap: 12px; align-content: start; }
+  .rec-ico { width: 64px; height: 64px; border-radius: 18px; background: var(--af-hielo); color: var(--af-azul); display: grid; place-items: center; margin-bottom: 8px; }
+  .rec p { margin: 0; color: var(--af-gris); }
+  .tabla { list-style: none; padding: 0; margin: 40px 0 0; background: #fff; border-radius: var(--radius); overflow: hidden; }
+  .tabla li { display: grid; grid-template-columns: 52px 1fr auto; gap: 8px 18px; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--af-bruma); }
+  .tabla :global(img) { width: 52px; height: 52px; object-fit: contain; background: var(--af-hielo); border-radius: 12px; padding: 4px; mix-blend-mode: multiply; }
+  .t-n { display: grid; }
+  .t-n span { font-size: 15px; color: var(--af-gris); }
+  .t-c { display: none; color: var(--af-gris); font-size: 15px; }
+  .t-d { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; color: var(--af-azul); text-decoration: none; }
+  @media (min-width: 720px) { .tabla li { grid-template-columns: 52px 1fr 140px auto; } .t-c { display: block; } }
+  .mas { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .club { display: grid; gap: 40px; align-items: center; }
+  .form { display: grid; gap: 18px; }
+  .form-nota { font-size: 14px; color: var(--af-gris); margin: 0; }
+  .form :global(.ok) { font-size: 20px; font-weight: 600; color: var(--af-azul); margin: 0; }
+  @media (min-width: 960px) { .club { grid-template-columns: 1.1fr 1fr; gap: 80px; } }
+</style>

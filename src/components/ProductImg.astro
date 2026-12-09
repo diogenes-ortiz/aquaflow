@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { file: string | null; alt: string; width?: number; class?: string; eager?: boolean; }
+const { file, alt, width = 480, class: cls = '', eager = false } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/productos/*.{png,jpg}', { eager: true });
+const src = file ? all[`../assets/productos/${file}`]?.default : undefined;
+---
+{src
+  ? <Image src={src} alt={alt} width={Math.min(width, src.width)} format="webp" quality={82} class={cls} loading={eager ? 'eager' : 'lazy'} />
+  : <div class:list={['sin-foto', cls]} role="img" aria-label={`Sin foto: ${alt}`}></div>}
+<style>
+  .sin-foto { aspect-ratio: 1; background: var(--af-hielo); border-radius: 12px; }
+</style>

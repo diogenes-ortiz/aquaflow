@@ -1,0 +1,115 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Waves from '../components/Waves.astro';
+import Icono from '../components/Icono.astro';
+import { u } from '../config';
+import { todos, nombreCorto } from '../data/catalogo';
+const destacados = todos.filter(p => p.destacado && p.core);
+const faq = [
+  { q: '¿Dealer cerró?', a: 'No. Es la misma empresa, con la misma planta en Berazategui y el mismo equipo. Solo cambia el nombre.' },
+  { q: '¿Los productos son los mismos?', a: 'Sí. Mismos productos, misma calidad y, por ahora, los mismos códigos.' },
+  { q: '¿Puedo seguir pidiendo con el código Dealer?', a: 'Sí. Todos los códigos Dealer siguen funcionando. En cada ficha de producto vas a ver el código anterior.' },
+  { q: '¿Por qué cambian de nombre?', a: 'Porque Aqua Flow dice mejor lo que hacemos: piezas que ahorran agua en cada descarga.' },
+  { q: '¿Qué pasa con la garantía de un producto Dealer?', a: 'Sigue vigente igual que antes.' },
+];
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Layout title="Nuestro nuevo nombre" description="Dealer ahora es Aqua Flow. Qué cambia, qué no y la tabla de equivalencias de códigos." jsonld={faqLd}>
+  <section class="page-head section--azul nn">
+    <Waves opacity={0.07} size={150} />
+    <div class="wrap on-dark nn-in">
+      <p class="eyebrow">Nuestro nuevo nombre</p>
+      <div class="cambio">
+        <span class="viejo">Dealer</span>
+        <span class="flecha-g" aria-hidden="true"><Icono name="flecha" size={56} /></span>
+        <img src={u('brand/wordmark-blanco.svg')} alt="Aqua Flow" width="420" height="164" />
+      </div>
+      <p class="lead">Mismo producto, misma planta, mismo equipo. Un nombre que dice lo que hacemos.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid-2 qc">
+        <div class="card no">
+          <h2 class="h3">Qué cambia</h2>
+          <ul>
+            <li>El nombre y el logo.</li>
+            <li>El empaque, de a poco.</li>
+            <li>La web: más simple, con ayuda para elegir y arreglar.</li>
+          </ul>
+        </div>
+        <div class="card si">
+          <h2 class="h3">Qué no cambia</h2>
+          <ul>
+            <li>Los productos y su calidad.</li>
+            <li>Los códigos.</li>
+            <li>La planta de Berazategui y el equipo.</li>
+            <li>Los comercios donde comprás.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--hielo">
+    <div class="wrap">
+      <p class="eyebrow">Equivalencias</p>
+      <h2 class="h2">Tu código Dealer<br />sigue siendo el mismo.</h2>
+      <div class="tabla-w">
+        <table>
+          <thead><tr><th scope="col">Código Dealer</th><th scope="col">Código Aqua Flow</th><th scope="col">Producto</th></tr></thead>
+          <tbody>
+            {destacados.map(p => (
+              <tr><td>{p.codigoDealer}</td><td><strong>{p.codigo}</strong></td><td><a href={u(`productos/${p.slug}`)}>{p.linea ? `${p.linea} · ` : ''}{nombreCorto(p)}</a></td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="nota"><span class="validar">Pendiente</span> El cliente todavía no definió si mantiene los códigos. <a class="link" href={u('productos?q=dealer')}>Buscar cualquier código</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap faq-w">
+      <h2 class="h2">Preguntas</h2>
+      <div class="faq">
+        {faq.map(f => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .nn { overflow: hidden; }
+  .nn-in { position: relative; }
+  .cambio { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; margin: 12px 0 8px; }
+  .viejo { font-size: clamp(40px, 6vw, 80px); font-weight: 600; color: rgba(255,255,255,.5); text-decoration: line-through; text-decoration-thickness: 3px; }
+  .flecha-g { color: var(--af-verde-agua); }
+  .cambio img { width: clamp(220px, 32vw, 420px); height: auto; }
+  .qc ul { padding: 0; margin: 20px 0 0; list-style: none; display: grid; gap: 12px; font-size: 19px; }
+  .qc li { padding-left: 30px; position: relative; }
+  .qc li::before { content: ''; position: absolute; left: 0; top: .5em; width: 14px; height: 14px; border-radius: 50%; }
+  .no li::before { border: 2px solid var(--af-azul-medio); }
+  .si { background: var(--af-azul); color: #fff; border-color: var(--af-azul); }
+  .si li::before { background: var(--af-verde-agua); }
+  .tabla-w { margin-top: 40px; background: #fff; border-radius: var(--radius); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--af-gris); font-weight: 600; padding: 16px 24px; }
+  td { padding: 14px 24px; border-top: 1px solid var(--af-bruma); }
+  td a { color: var(--af-negro); }
+  .nota { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; color: var(--af-gris); }
+  .faq-w { display: grid; gap: 40px; }
+  .faq details { border-bottom: 1px solid var(--af-bruma); }
+  .faq summary { cursor: pointer; padding: 24px 0; font-size: 20px; font-weight: 600; color: var(--af-azul); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; font-size: 26px; line-height: 1; }
+  .faq details[open] summary::after { content: '–'; }
+  .faq p { margin: 0 0 24px; color: var(--af-gris); max-width: 60ch; }
+  @media (min-width: 960px) { .faq-w { grid-template-columns: 1fr 2fr; } }
+</style>

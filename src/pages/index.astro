@@ -1,0 +1,226 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Waves from '../components/Waves.astro';
+import TankDiagram from '../components/TankDiagram.astro';
+import ProductImg from '../components/ProductImg.astro';
+import Calculadora from '../components/Calculadora.astro';
+import Icono from '../components/Icono.astro';
+import { u, SITE } from '../config';
+import { guias } from '../data/guias';
+import { porCodigo } from '../data/catalogo';
+
+const hero = porCodigo('417023')!;
+const pasos = [
+  { n: 1, titulo: 'Apretás el botón', texto: 'Chico para poca agua, grande para descarga completa.', p: porCodigo('420232')! },
+  { n: 2, titulo: 'Sale solo el agua justa', texto: 'La válvula de descarga se abre y se vuelve a cerrar sin pérdidas.', p: porCodigo('430562')! },
+  { n: 3, titulo: 'Se vuelve a llenar', texto: 'La válvula de carga llena el depósito y corta en el nivel exacto.', p: porCodigo('417023')! },
+];
+const problemas = guias.filter(g => g.home);
+---
+<Layout>
+  <!-- 1. Hero -->
+  <section class="hero section--azul">
+    <Waves opacity={0.07} size={150} fade />
+    <div class="wrap hero-in">
+      <div class="hero-txt on-dark">
+        <p class="eyebrow">Aqua Flow · antes Dealer</p>
+        <h1 class="display h1">Cada<br />descarga<br />cuenta.</h1>
+        <p class="lead">Lo que hay dentro del depósito del inodoro, hecho para gastar menos agua y arreglarse fácil.</p>
+        <div class="acciones">
+          <a class="btn btn--agua" href={u('ayuda')}>¿Qué le pasa a tu inodoro? <span class="flecha" aria-hidden="true">→</span></a>
+          <a class="btn btn--borde" href={u('productos')}>Ver productos</a>
+        </div>
+      </div>
+      <div class="hero-obj">
+        <div class="hero-disco">
+          <ProductImg file={hero.imagen} alt="Válvula de carga Eco Plus" width={720} eager class="hero-img" />
+        </div>
+        <a class="hero-chip" href={u(`productos/${hero.slug}`)}>
+          <span class="hero-chip-k">Eco Plus</span>
+          <span>Válvula de carga silenciosa</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Cifra -->
+  <section class="section cifra-sec">
+    <div class="wrap cifra-in">
+      <div class="reveal">
+        <p class="eyebrow">Ahorro de agua</p>
+        <p class="cifra-grande cifra"><span class="cifra-hasta">Hasta</span>50<span class="pct">%</span></p>
+        <h2 class="h3 cifra-txt">menos agua en cada descarga.<span class="validar">Respaldo técnico</span></h2>
+      </div>
+      <div class="cifra-calc reveal">
+        <Calculadora compacta />
+        <a class="link" href={u('como-funciona#calculadora')}>Calcular con tus datos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Cómo funciona en 3 pasos -->
+  <section class="section section--hielo">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Cómo funciona</p>
+        <h2 class="h2">Tres piezas.<br />Cero misterio.</h2>
+      </div>
+      <div class="cf">
+        <div class="cf-ilu reveal"><TankDiagram animado /></div>
+        <ol class="cf-pasos">
+          {pasos.map(s => (
+            <li class="cf-paso reveal">
+              <span class="paso-num">{s.n}</span>
+              <div>
+                <h3 class="h3">{s.titulo}</h3>
+                <p>{s.texto}</p>
+                <a class="cf-prod" href={u(`productos/${s.p.slug}`)}>
+                  <ProductImg file={s.p.imagen} alt="" width={120} />
+                  <span>{s.p.linea ?? 'Accionamiento'} <span aria-hidden="true">→</span></span>
+                </a>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="centro reveal"><a class="btn btn--primario" href={u('como-funciona')}>Ver el depósito por dentro <span class="flecha" aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <!-- 4. Problemas comunes -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Ayuda</p>
+        <h2 class="h2">¿Qué le pasa<br />a tu inodoro?</h2>
+      </div>
+      <div class="grid grid-4">
+        {problemas.map(g => (
+          <a class="card prob reveal" href={u(`ayuda/${g.slug}`)}>
+            <span class="prob-ico"><Icono name={g.slug} /></span>
+            <h3 class="h3">{g.sintoma}</h3>
+            <p>{g.resumen}</p>
+            <span class="prob-cta">Cómo se arregla <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Hecho en Argentina -->
+  <section class="section section--azul planta">
+    <Waves opacity={0.05} animate={false} />
+    <div class="wrap planta-in on-dark">
+      <div class="planta-foto reveal" role="img" aria-label="Foto de la planta de Berazategui (a reemplazar)">
+        <Waves opacity={0.18} color="#57BCBC" size={60} />
+        <span class="validar">Foto de planta</span>
+      </div>
+      <div class="planta-txt reveal">
+        <p class="eyebrow">Hecho en Argentina</p>
+        <h2 class="h2">Fabricamos en Berazategui hace más de 30 años.</h2>
+        <ul class="cifras">
+          <li><span class="cifra">+30</span><span>años fabricando</span></li>
+          <li><span class="cifra">+3.500</span><span>m² de planta</span></li>
+          <li><span class="cifra cifra--txt">Robótica</span><span>e inyección de plástico en planta propia</span></li>
+        </ul>
+        <p class="planta-pro">¿Sos instalador o comercio? <a class="link" href={u('profesionales')}>Tenemos un espacio para vos</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Dónde comprar -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Dónde comprar</p>
+        <h2 class="h2">Cerca tuyo<br />o desde casa.</h2>
+      </div>
+      <div class="grid grid-2">
+        <a class="card dc reveal" href={u('donde-comprar')}>
+          <Icono name="tienda" size={52} />
+          <h3 class="h3">En sanitarios y ferreterías</h3>
+          <p>Buscá el comercio más cercano en el mapa.</p>
+          <span class="prob-cta">Ver mapa <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="card dc reveal" href={SITE.mercadoLibre} target="_blank" rel="noopener">
+          <Icono name="online" size={52} />
+          <h3 class="h3">Online, en Mercado Libre</h3>
+          <p>Comprá desde casa y recibilo donde quieras.</p>
+          <span class="prob-cta">Ir a Mercado Libre <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="franja">
+    <Waves opacity={0.12} color="#151754" size={56} />
+    <div class="wrap franja-in">
+      <p><strong>Antes Dealer.</strong> Mismo producto, misma planta, mismo equipo.</p>
+      <a class="link" href={u('nuestro-nuevo-nombre')}>Qué cambia</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Hero */
+  .hero { overflow: hidden; padding: clamp(56px, 8vw, 110px) 0 clamp(72px, 9vw, 120px); }
+  .hero-in { position: relative; display: grid; gap: 48px; align-items: center; }
+  .hero h1 { color: #fff; }
+  .hero-obj { position: relative; display: grid; place-items: center; }
+  .hero-disco { width: min(100%, 520px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f3f6f9 58%, #dfe7ef 100%); display: grid; place-items: center; box-shadow: 0 60px 120px -40px rgba(0,0,0,.55); }
+  .hero-disco :global(.hero-img) { width: 92%; height: auto; mix-blend-mode: multiply; transform: rotate(-6deg); animation: flotar 7s ease-in-out infinite; }
+  @keyframes flotar { 50% { transform: rotate(-6deg) translateY(-10px); } }
+  .hero-chip { position: absolute; left: 0; bottom: 6%; background: #fff; color: var(--af-azul); border-radius: 16px; padding: 14px 18px; display: grid; text-decoration: none; font-size: 15px; box-shadow: 0 20px 40px -18px rgba(0,0,0,.4); }
+  .hero-chip-k { font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--af-azul-medio); }
+  @media (min-width: 960px) { .hero-in { grid-template-columns: 1.1fr 1fr; } }
+
+  /* Cifra */
+  .cifra-in { display: grid; gap: 56px; align-items: center; }
+  .cifra-grande { font-size: clamp(140px, 26vw, 320px); color: var(--af-azul); margin: 0; position: relative; display: inline-block; }
+  .cifra-hasta { position: absolute; top: 0.1em; left: 0.06em; font-family: var(--font); font-size: 22px; font-weight: 600; letter-spacing: .12em; color: var(--af-azul-medio); }
+  .cifra-grande .pct { font-size: .5em; vertical-align: top; color: var(--af-verde-agua); margin-left: .04em; -webkit-text-stroke: 0; }
+  .cifra-txt { margin-top: 8px; font-weight: 600; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .cifra-calc { display: grid; gap: 20px; justify-items: start; background: var(--af-hielo); padding: 32px; border-radius: var(--radius); }
+  @media (min-width: 960px) { .cifra-in { grid-template-columns: 1.2fr 1fr; } }
+
+  /* Encabezados */
+  .sec-head { margin-bottom: clamp(40px, 6vw, 72px); }
+  .centro { text-align: center; margin-top: 56px; }
+
+  /* Cómo funciona */
+  .cf { display: grid; gap: 48px; align-items: center; }
+  .cf-ilu { max-width: 440px; margin: 0 auto; width: 100%; }
+  .cf-pasos { list-style: none; padding: 0; margin: 0; display: grid; gap: 36px; }
+  .cf-paso { display: grid; grid-template-columns: 52px 1fr; gap: 22px; }
+  .cf-paso p { margin: 8px 0 14px; color: var(--af-gris); }
+  .cf-prod { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; background: #fff; border-radius: 999px; padding: 6px 18px 6px 6px; font-weight: 600; font-size: 15px; color: var(--af-azul); border: 1px solid var(--af-bruma); }
+  .cf-prod :global(img) { width: 40px; height: 40px; object-fit: contain; border-radius: 50%; background: var(--af-hielo); padding: 4px; mix-blend-mode: multiply; }
+  @media (min-width: 960px) { .cf { grid-template-columns: 1fr 1fr; gap: 96px; } }
+
+  /* Problemas */
+  .prob { display: flex; flex-direction: column; gap: 14px; min-height: 300px; }
+  .prob-ico { width: 72px; height: 72px; border-radius: 20px; background: var(--af-hielo); color: var(--af-azul); display: grid; place-items: center; margin-bottom: 18px; transition: background .25s ease, color .25s ease; }
+  a.prob:hover .prob-ico { background: var(--af-azul); color: var(--af-verde-agua); }
+  .prob p, .dc p { margin: 0; color: var(--af-gris); }
+  .prob-cta { margin-top: auto; font-weight: 600; color: var(--af-azul); }
+
+  /* Planta */
+  .planta { overflow: hidden; }
+  .planta-in { position: relative; display: grid; gap: 56px; align-items: center; }
+  .planta-foto { position: relative; aspect-ratio: 4/5; border-radius: var(--radius); background: var(--af-grad-01); overflow: hidden; display: grid; place-items: end start; padding: 20px; }
+  .cifras { list-style: none; padding: 0; margin: 48px 0; display: grid; gap: 28px; }
+  .cifras li { display: grid; gap: 4px; border-top: 1px solid rgba(255,255,255,.18); padding-top: 18px; }
+  .cifras .cifra { font-size: clamp(44px, 5vw, 64px); color: #fff; }
+  .cifras .cifra--txt { font-size: clamp(30px, 2.6vw, 38px); line-height: 1.5; }
+  .planta-txt { min-width: 0; }
+  .cifras li span:last-child { color: rgba(255,255,255,.78); }
+  .planta-pro { color: rgba(255,255,255,.8); margin: 0; }
+  @media (min-width: 960px) { .planta-in { grid-template-columns: 1fr 1.1fr; gap: 96px; } .cifras { grid-template-columns: repeat(3, 1fr); } }
+
+  /* Dónde comprar */
+  .dc { display: flex; flex-direction: column; gap: 14px; color: var(--af-azul); min-height: 280px; }
+  .dc h3 { color: var(--af-negro); margin-top: 16px; }
+  .franja { position: relative; overflow: hidden; background: var(--af-verde-agua); color: var(--af-azul); padding: 36px 0; }
+  .franja-in { position: relative; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
+  .franja p { margin: 0; font-size: clamp(20px, 2.4vw, 28px); }
+  .franja .link { border-color: var(--af-azul); }
+</style>

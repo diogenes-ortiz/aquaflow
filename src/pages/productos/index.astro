@@ -1,0 +1,143 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import ProductImg from '../../components/ProductImg.astro';
+import { u } from '../../config';
+import { todos, categorias, nombreCorto } from '../../data/catalogo';
+
+const destacados = todos.filter(p => p.destacado && p.core);
+// Una por línea para la fila de líneas con nombre propio
+const lineaHero = ['Aqua Duo Plus', 'Aqua Stop', 'Eco Flush', 'Eco Plus', 'Aqua Viar'].map(l => todos.find(p => p.linea === l && p.destacado)!).filter(Boolean);
+---
+<Layout title="Productos" description="Válvulas de descarga, válvulas de carga, kits y accesorios para el depósito del inodoro. Buscá por nombre o por el código Dealer de siempre.">
+  <section class="page-head section--hielo">
+    <div class="wrap">
+      <p class="eyebrow">Productos</p>
+      <h1 class="h1">Todo para<br />el depósito.</h1>
+      <p class="lead">Buscá por nombre, por línea o con el código Dealer de siempre.</p>
+      <form class="buscar" role="search" onsubmit="return false">
+        <label class="visually-hidden" for="q">Buscar productos</label>
+        <input id="q" type="search" placeholder="Ej.: Aqua Duo, válvula de carga, 470312" autocomplete="off" />
+      </form>
+    </div>
+  </section>
+
+  <section class="section lineas-sec" id="lineas">
+    <div class="wrap">
+      <h2 class="h3">Líneas</h2>
+      <div class="lineas">
+        {lineaHero.map(p => (
+          <a class="linea" href={u(`productos/${p.slug}`)}>
+            <ProductImg file={p.imagen} alt="" width={260} />
+            <span class="linea-n">{p.linea}</span>
+            <span class="linea-d">{p.tipo === 'carga' ? 'Válvula de carga' : 'Válvula de descarga'}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section catalogo" aria-labelledby="t-cat">
+    <div class="wrap">
+      <div class="cat-head">
+        <h2 class="h3" id="t-cat">Catálogo</h2>
+        <p class="cuenta" aria-live="polite"><span id="n">{todos.filter(p => p.core).length}</span> productos</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar por categoría">
+        <button class="filtro" data-cat="" aria-pressed="true">Todos</button>
+        {categorias.filter(c => c.id !== 'bano').map(c => <button class="filtro" data-cat={c.id} aria-pressed="false">{c.corto}</button>)}
+      </div>
+      <p class="aviso-dealer" id="aviso-dealer" hidden>Todos los productos Dealer siguen igual, ahora con la marca Aqua Flow. <a class="link" href={u('nuestro-nuevo-nombre')}>Ver equivalencias</a></p>
+
+      {categorias.map(c => {
+        const items = todos.filter(p => p.categoria === c.id).sort((a, b) => Number(b.destacado) - Number(a.destacado));
+        return (
+          <div class:list={['grupo', { 'grupo--sec': c.id === 'bano' }]} data-grupo={c.id}>
+            <div class="grupo-head">
+              <h3 class="h3">{c.nombre}</h3>
+              <p>{c.resumen}</p>
+            </div>
+            <div class="grid grid-4">{items.map(p => <ProductCard p={p} />)}</div>
+          </div>
+        );
+      })}
+      <p class="vacio" id="vacio" hidden>No encontramos productos con esa búsqueda. Probá con otro nombre o <a class="link" href={u('contacto')}>escribinos</a>.</p>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const q = document.getElementById('q') as HTMLInputElement;
+  const filtros = [...document.querySelectorAll<HTMLButtonElement>('.filtro')];
+  const grupos = [...document.querySelectorAll<HTMLElement>('[data-grupo]')];
+  const n = document.getElementById('n')!;
+  const vacio = document.getElementById('vacio')!;
+  const avisoDealer = document.getElementById('aviso-dealer')!;
+  const lineas = document.getElementById('lineas')!;
+  let cat = new URLSearchParams(location.search).get('cat') ?? '';
+  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+  const aplicar = () => {
+    const term = norm(q.value.trim());
+    const palabras = term.split(/\s+/).filter(w => w && w !== 'dealer');
+    let total = 0;
+    grupos.forEach(g => {
+      let visibles = 0;
+      g.querySelectorAll<HTMLElement>('.pcard').forEach(card => {
+        const okCat = !cat || card.dataset.cat === cat;
+        const texto = norm(card.dataset.busqueda!);
+        const okTxt = palabras.every(w => texto.includes(w));
+        // "Otros productos para baño" solo aparece si se busca o se filtra
+        const okCore = card.dataset.core === 'true' || term.length > 0;
+        const show = okCat && okTxt && okCore;
+        card.hidden = !show;
+        if (show) visibles++;
+      });
+      g.hidden = visibles === 0;
+      total += visibles;
+    });
+    n.textContent = String(total);
+    vacio.hidden = total > 0;
+    avisoDealer.hidden = !term.includes('dealer');
+    lineas.hidden = !!term || !!cat;
+    filtros.forEach(f => f.setAttribute('aria-pressed', String(f.dataset.cat === cat)));
+  };
+  filtros.forEach(f => f.addEventListener('click', () => {
+    cat = f.dataset.cat ?? '';
+    const url = new URL(location.href);
+    cat ? url.searchParams.set('cat', cat) : url.searchParams.delete('cat');
+    history.replaceState(null, '', url);
+    aplicar();
+  }));
+  q.addEventListener('input', aplicar);
+  const qp = new URLSearchParams(location.search).get('q');
+  if (qp) q.value = qp;
+  aplicar();
+</script>
+
+<style>
+  .buscar { margin-top: 40px; max-width: 640px; }
+  .buscar input { width: 100%; font: inherit; font-size: 19px; padding: 20px 24px 20px 58px; border-radius: 999px; border: 2px solid transparent; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%23151754' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cpath d='M16 16l5 5'/%3E%3C/svg%3E") no-repeat 22px center; box-shadow: 0 10px 30px -14px rgba(21,23,84,.25); }
+  .buscar input:focus { outline: none; border-color: var(--af-azul); }
+
+  .lineas-sec { padding-bottom: 0; }
+  .lineas { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); gap: 16px; overflow-x: auto; margin-top: 24px; padding-bottom: 8px; scroll-snap-type: x mandatory; }
+  .linea { scroll-snap-align: start; text-decoration: none; background: var(--af-azul); color: #fff; border-radius: var(--radius); padding: 22px; display: grid; gap: 4px; position: relative; overflow: hidden; }
+  .linea :global(img) { width: 100%; aspect-ratio: 1; object-fit: contain; background: radial-gradient(circle, #fff 0%, #e9eef4 70%); border-radius: 50%; margin-bottom: 16px; padding: 14px; transition: transform .35s ease; }
+  .linea:hover :global(img) { transform: scale(1.04) rotate(-3deg); }
+  .linea-n { font-weight: 700; font-size: 20px; }
+  .linea-d { font-size: 15px; color: rgba(255,255,255,.75); }
+
+  .cat-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .cuenta { color: var(--af-gris); margin: 0; }
+  .filtros { display: flex; gap: 8px; overflow-x: auto; margin: 20px 0 8px; padding-bottom: 6px; }
+  .filtro { flex-shrink: 0; border: 1.5px solid var(--af-bruma); background: #fff; color: var(--af-azul); font-weight: 600; font-size: 15px; padding: 10px 18px; border-radius: 999px; cursor: pointer; }
+  .filtro:hover { border-color: var(--af-azul); }
+  .filtro[aria-pressed='true'] { background: var(--af-azul); border-color: var(--af-azul); color: #fff; }
+  .aviso-dealer { background: #e3f4f4; padding: 16px 20px; border-radius: 14px; margin-top: 16px; }
+  .grupo { margin-top: 64px; }
+  .grupo-head { margin-bottom: 24px; display: grid; gap: 6px; }
+  .grupo-head p { margin: 0; color: var(--af-gris); max-width: 60ch; }
+  .grupo--sec .grupo-head h3 { color: var(--af-gris); }
+  .vacio { margin-top: 48px; font-size: 19px; }
+</style>

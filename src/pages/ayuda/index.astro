@@ -1,0 +1,136 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TankDiagram from '../../components/TankDiagram.astro';
+import Icono from '../../components/Icono.astro';
+import ProductImg from '../../components/ProductImg.astro';
+import { u } from '../../config';
+import { guias } from '../../data/guias';
+import { porCodigo, nombreCorto } from '../../data/catalogo';
+---
+<Layout title="¿Qué le pasa a tu inodoro?" description="Elegí lo que notás y te decimos qué pieza revisar y cómo arreglarlo paso a paso.">
+  <section class="page-head section--hielo">
+    <div class="wrap">
+      <p class="eyebrow">Ayuda</p>
+      <h1 class="h1">¿Qué le pasa<br />a tu inodoro?</h1>
+      <p class="lead">Elegí lo que notás. Te decimos qué pieza revisar y cómo arreglarlo.</p>
+    </div>
+  </section>
+
+  <section class="section diag">
+    <div class="wrap">
+      <h2 class="visually-hidden">Elegí un síntoma</h2>
+      <div class="sintomas" role="tablist" aria-label="Síntomas">
+        {guias.map((g, i) => (
+          <button class="sintoma" role="tab" id={`tab-${g.slug}`} aria-controls={`res-${g.slug}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-slug={g.slug}>
+            <Icono name={g.slug} size={36} />
+            <span>{g.sintoma}</span>
+          </button>
+        ))}
+      </div>
+
+      {guias.map((g, i) => (
+        <div class="res" role="tabpanel" id={`res-${g.slug}`} aria-labelledby={`tab-${g.slug}`} hidden={i !== 0}>
+          <div class="res-ilu">
+            <TankDiagram highlight={g.pieza} numeros={false} titulo={`Depósito con la pieza a revisar resaltada: ${g.piezaNombre}`} />
+          </div>
+          <div class="res-txt">
+            <p class="eyebrow">Probablemente sea</p>
+            <h3 class="h2">{g.piezaNombre}</h3>
+            <p class="res-causa">{g.causa}</p>
+            <ul class="res-meta">
+              <li><strong>{g.tiempo}</strong> aprox.</li>
+              <li>Dificultad: <strong>{g.dificultad}</strong></li>
+            </ul>
+            <a class="btn btn--primario" href={u(`ayuda/${g.slug}`)}>Ver la guía paso a paso <span class="flecha" aria-hidden="true">→</span></a>
+            <div class="res-prods">
+              <p class="res-prods-t">Lo soluciona</p>
+              <div class="res-prods-l">
+                {g.productos.map(c => porCodigo(c)).filter(Boolean).slice(0, 3).map(p => (
+                  <a href={u(`productos/${p!.slug}`)}>
+                    <ProductImg file={p!.imagen} alt="" width={140} />
+                    <span>{p!.linea ?? nombreCorto(p!)}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--hielo">
+    <div class="wrap">
+      <h2 class="h2">Todas las guías</h2>
+      <div class="grid grid-3 guias">
+        {guias.map(g => (
+          <a class="card guia" href={u(`ayuda/${g.slug}`)}>
+            <Icono name={g.slug} size={36} />
+            <h3 class="h3">{g.titulo}</h3>
+            <span class="guia-m">{g.tiempo} · {g.dificultad}</span>
+          </a>
+        ))}
+      </div>
+      <div class="otra card">
+        <div>
+          <h3 class="h3">¿No encontrás tu problema?</h3>
+          <p>Escribinos con una foto del depósito por dentro y te ayudamos a encontrar la pieza.</p>
+        </div>
+        <a class="btn btn--primario" href={u('contacto')}>Escribinos</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.sintoma')];
+  const select = (t: HTMLButtonElement, focus = false) => {
+    tabs.forEach(x => {
+      const on = x === t;
+      x.setAttribute('aria-selected', String(on));
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')!)!.hidden = !on;
+    });
+    if (focus) t.focus();
+    history.replaceState(null, '', '#' + t.dataset.slug);
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+  const h = location.hash.slice(1);
+  const ini = tabs.find(t => t.dataset.slug === h);
+  if (ini) select(ini);
+</script>
+
+<style>
+  .sintomas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 56px; }
+  .sintoma { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 22px; border-radius: var(--radius-s); border: 2px solid var(--af-bruma); background: #fff; color: var(--af-azul); font-weight: 600; font-size: 17px; text-align: left; cursor: pointer; transition: all .2s ease; }
+  .sintoma:hover { border-color: var(--af-azul); }
+  .sintoma[aria-selected='true'] { background: var(--af-azul); border-color: var(--af-azul); color: #fff; }
+  .sintoma[aria-selected='true'] :global(svg) { color: var(--af-verde-agua); }
+  @media (min-width: 720px) { .sintomas { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1100px) { .sintomas { grid-template-columns: repeat(6, 1fr); } }
+
+  .res { display: grid; gap: 48px; align-items: center; animation: aparecer .45s ease; }
+  @keyframes aparecer { from { opacity: 0; transform: translateY(12px); } }
+  .res-ilu { max-width: 420px; width: 100%; margin: 0 auto; }
+  .res-causa { font-size: 20px; margin: 18px 0 20px; max-width: 36ch; }
+  .res-meta { list-style: none; padding: 0; margin: 0 0 32px; display: flex; gap: 24px; color: var(--af-gris); }
+  .res-prods { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--af-bruma); }
+  .res-prods-t { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--af-gris); margin: 0 0 14px; }
+  .res-prods-l { display: flex; flex-wrap: wrap; gap: 10px; }
+  .res-prods-l a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 15px; color: var(--af-azul); background: var(--af-hielo); border-radius: 999px; padding: 6px 18px 6px 6px; }
+  .res-prods-l :global(img) { width: 40px; height: 40px; object-fit: contain; background: #fff; border-radius: 50%; padding: 4px; }
+  @media (min-width: 960px) { .res { grid-template-columns: 1fr 1.1fr; gap: 96px; } }
+
+  .guias { margin-top: 48px; }
+  .guia { display: grid; gap: 14px; color: var(--af-azul); }
+  .guia h3 { color: var(--af-negro); }
+  .guia-m { font-size: 15px; color: var(--af-gris); }
+  .otra { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
+  .otra p { margin: 8px 0 0; color: var(--af-gris); }
+</style>

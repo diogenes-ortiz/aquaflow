@@ -1,0 +1,28 @@
+---
+// Patrón de olas tomado del símbolo del logo. Recurso gráfico de fondo.
+interface Props { color?: string; opacity?: number; animate?: boolean; fade?: boolean; class?: string; size?: number; }
+const { color = '#ffffff', opacity = 0.07, animate = true, fade = false, class: cls = '', size = 84 } = Astro.props;
+const id = 'olas-' + Math.random().toString(36).slice(2, 8);
+const h = size / 2;
+---
+<div class:list={['olas', cls, { 'olas--anim': animate, 'olas--fade': fade }]} aria-hidden="true" style={`--olas-op:${opacity};--dx:${(size*Math.cos(32*Math.PI/180)).toFixed(2)}px;--dy:${(size*Math.sin(32*Math.PI/180)).toFixed(2)}px`}>
+  <svg width="100%" height="100%" preserveAspectRatio="none">
+    <defs>
+      <pattern id={id} width={size} height={h} patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+        <path d={`M0 ${h * 0.5} C ${size * 0.25} ${h * 0.05}, ${size * 0.25} ${h * 0.95}, ${size * 0.5} ${h * 0.5} S ${size * 0.75} ${h * 0.05}, ${size} ${h * 0.5}`}
+          fill="none" stroke={color} stroke-width={h * 0.36} stroke-linecap="round" />
+      </pattern>
+    </defs>
+    <rect class="olas-rect" x="-20%" y="-20%" width="140%" height="140%" fill={`url(#${id})`} />
+  </svg>
+</div>
+<style>
+  .olas { position: absolute; inset: 0; pointer-events: none; opacity: var(--olas-op); overflow: hidden; }
+  .olas--fade { -webkit-mask-image: linear-gradient(100deg, transparent 15%, #000 75%); mask-image: linear-gradient(100deg, transparent 15%, #000 75%); }
+  .olas svg { width: 100%; height: 100%; }
+  .olas--anim .olas-rect { animation: olas-deriva 26s linear infinite; }
+  @keyframes olas-deriva {
+    from { transform: translate(0, 0); }
+    to { transform: translate(var(--dx), var(--dy)); }
+  }
+</style>
