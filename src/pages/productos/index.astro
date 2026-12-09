@@ -122,8 +122,8 @@ const lineaHero = ['Aqua Duo Plus', 'Aqua Stop', 'Eco Flush', 'Eco Plus', 'Aqua 
 
   .lineas-sec { padding-bottom: 0; }
   .lineas { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); gap: 16px; overflow-x: auto; margin-top: 24px; padding-bottom: 8px; scroll-snap-type: x mandatory; }
-  .linea { scroll-snap-align: start; text-decoration: none; background: var(--af-azul); color: #fff; border-radius: var(--radius); padding: 22px; display: grid; gap: 4px; position: relative; overflow: hidden; }
-  .linea :global(img) { width: 100%; aspect-ratio: 1; object-fit: contain; background: radial-gradient(circle, #fff 0%, #e9eef4 70%); border-radius: 50%; margin-bottom: 16px; padding: 14px; transition: transform .35s ease; }
+  .linea { scroll-snap-align: start; text-decoration: none; background: var(--af-azul); isolation: isolate; color: #fff; border-radius: var(--radius); padding: 22px; display: grid; gap: 4px; position: relative; overflow: hidden; }
+  .linea :global(img) { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: radial-gradient(circle, #fff 0%, #e9eef4 70%); border-radius: 50%; margin-bottom: 16px; padding: 14px; transition: transform .35s ease; }
   .linea:hover :global(img) { transform: scale(1.04) rotate(-3deg); }
   .linea-n { font-weight: 700; font-size: 20px; }
   .linea-d { font-size: 15px; color: rgba(255,255,255,.75); }

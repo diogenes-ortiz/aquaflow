@@ -33,8 +33,8 @@ const { compacta = false } = Astro.props;
   </div>
   <div class="calc-res" aria-live="polite">
     <p class="calc-k">Podrías ahorrar hasta</p>
-    <p class="calc-num cifra"><span data-res>32.850</span><small> litros</small></p>
-    <p class="calc-k">por año. Son unas <strong data-duchas>410</strong> duchas.</p>
+    <p class="calc-num cifra"><span data-res>32.850</span><small>litros</small></p>
+    <p class="calc-k">de agua por año. Son unas <strong data-duchas>410</strong> duchas.</p>
   </div>
   <p class="calc-nota"><span class="validar">Validar supuestos</span> Cálculo estimado: descargas por día × litros × 365 × 50 % (máximo de ahorro). Ducha de 8 minutos ≈ 80 L.</p>
 </div>
@@ -75,7 +75,7 @@ const { compacta = false } = Astro.props;
   .calc-res { background: var(--af-azul); color: #fff; border-radius: var(--radius); padding: 32px; }
   .calc-k { margin: 0; color: rgba(255,255,255,.85); }
   .calc-num { font-size: clamp(48px, 7vw, 84px); margin: 10px 0; color: #fff; }
-  .calc-num small { font-family: var(--font); font-weight: 600; font-size: 20px; letter-spacing: 0; text-transform: none; }
+  .calc-num small { display: block; margin-top: 8px; font-family: var(--font); font-weight: 600; font-size: 20px; letter-spacing: 0; text-transform: none; }
   .calc-nota { font-size: 14px; color: var(--af-gris); margin: 0; }
   @media (min-width: 900px) { .calc:not(.calc--compacta) { grid-template-columns: 1fr 1fr; align-items: center; } .calc-nota { grid-column: 1 / -1; } }
 </style>

@@ -109,10 +109,10 @@ const problemas = guias.filter(g => g.home);
 
   <!-- 5. Hecho en Argentina -->
   <section class="section section--azul planta">
-    <Waves opacity={0.05} animate={false} />
+    <Waves opacity={0.04} size={150} animate={false} fade />
     <div class="wrap planta-in on-dark">
       <div class="planta-foto reveal" role="img" aria-label="Foto de la planta de Berazategui (a reemplazar)">
-        <Waves opacity={0.18} color="#57BCBC" size={60} />
+        <Waves opacity={0.14} color="#57BCBC" size={90} />
         <span class="validar">Foto de planta</span>
       </div>
       <div class="planta-txt reveal">
@@ -209,8 +209,8 @@ const problemas = guias.filter(g => g.home);
   .planta-foto { position: relative; aspect-ratio: 4/5; border-radius: var(--radius); background: var(--af-grad-01); overflow: hidden; display: grid; place-items: end start; padding: 20px; }
   .cifras { list-style: none; padding: 0; margin: 48px 0; display: grid; gap: 28px; }
   .cifras li { display: grid; gap: 4px; border-top: 1px solid rgba(255,255,255,.18); padding-top: 18px; }
-  .cifras .cifra { font-size: clamp(44px, 5vw, 64px); color: #fff; }
-  .cifras .cifra--txt { font-size: clamp(30px, 2.6vw, 38px); line-height: 1.5; }
+  .cifras .cifra { font-size: clamp(40px, 3.8vw, 54px); color: #fff; }
+  .cifras .cifra--txt { font-size: clamp(26px, 2.1vw, 32px); line-height: 1.7; }
   .planta-txt { min-width: 0; }
   .cifras li span:last-child { color: rgba(255,255,255,.78); }
   .planta-pro { color: rgba(255,255,255,.8); margin: 0; }
