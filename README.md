@@ -20,3 +20,11 @@ npm run dev
 - `redirecciones/dealersa-301.csv` — redirecciones desde el sitio viejo.
 
 Las etiquetas amarillas **[VALIDAR]** marcan contenido a confirmar con el cliente (se ocultan desde el botón del footer).
+
+## Publicar
+
+```
+bash deploy.sh
+```
+
+Genera el build y lo sube a la rama `gh-pages`.
