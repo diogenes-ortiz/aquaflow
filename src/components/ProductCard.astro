@@ -18,9 +18,11 @@ const busqueda = [p.nombre, p.linea, p.codigo, p.codigoDealer, p.categoriaNombre
   .pcard { display: flex; flex-direction: column; text-decoration: none; background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--af-bruma); transition: transform .25s ease, box-shadow .25s ease; }
   .pcard:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -24px rgba(21,23,84,.3); }
   .pcard-img { aspect-ratio: 1; background: var(--af-hielo); display: grid; place-items: center; padding: 22px; }
-  .pcard-img :global(img) { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+  .pcard-img { overflow: hidden; }
+  .pcard-img :global(img) { width: 100%; height: 100%; aspect-ratio: 1; object-fit: contain; mix-blend-mode: multiply; }
   .pcard-txt { padding: 18px 20px 22px; display: grid; gap: 6px; }
   .pcard-linea { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--af-azul-medio); }
   .pcard h3 { font-size: 17px; font-weight: 600; line-height: 1.3; color: var(--af-negro); }
   .pcard-cod { font-size: 14px; color: var(--af-gris); }
+  @media (max-width: 719px) { .pcard-img { padding: 12px; } .pcard-txt { padding: 12px 14px 16px; gap: 4px; } .pcard h3 { font-size: 15px; } .pcard-linea { font-size: 11px; } .pcard-cod { font-size: 13px; } }
 </style>

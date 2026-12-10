@@ -24,7 +24,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; }
+body.menu-abierto { overflow: hidden; }
 body {
   margin: 0;
   font-family: var(--font);
@@ -56,7 +57,7 @@ button { font: inherit; }
   line-height: 0.95;
   margin: 0;
 }
-h1, h2, h3 { font-weight: 700; line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
+h1, h2, h3 { overflow-wrap: break-word; font-weight: 700; line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
 .h1 { font-size: clamp(44px, 7.4vw, 104px); }
 .h2 { font-size: clamp(34px, 4.8vw, 64px); }
 .h3 { font-size: clamp(22px, 2.2vw, 28px); }
@@ -118,6 +119,7 @@ a.card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -24px rgba(2
 @media (min-width: 1040px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
 
 /* Pasos numerados */
+@media (max-width: 600px) { body { font-size: 17px; } .card { padding: 24px; } .acciones .btn { width: 100%; } }
 .paso-num {
   width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
   background: var(--af-azul); color: #fff; font-family: var(--font-display); font-weight: 900; font-size: 20px;
@@ -145,3 +147,11 @@ a.card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -24px rgba(2
   .reveal { opacity: 1; transform: none; transition: none; }
   * { animation: none !important; }
 }
+
+/* Grillas de productos: 2 por fila en celular */
+@media (max-width: 719px) {
+  .grid:has(> .pcard) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+/* Carruseles horizontales sin barra visible */
+.filtros, .lineas { scrollbar-width: none; }
+.filtros::-webkit-scrollbar, .lineas::-webkit-scrollbar { display: none; }

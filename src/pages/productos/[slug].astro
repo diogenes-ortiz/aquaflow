@@ -100,7 +100,8 @@ const tipoLabel: Record<string, string> = { descarga: 'Válvula de descarga', ca
 
 <style>
   .ficha { padding: 40px 0 clamp(72px, 10vw, 120px); }
-  .ficha-in { display: grid; gap: 40px; }
+  .ficha-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .ficha-txt h1 { overflow-wrap: anywhere; hyphens: auto; }
   .migas { font-size: 15px; color: var(--af-gris); grid-column: 1 / -1; }
   .migas a { color: var(--af-azul); text-decoration: none; font-weight: 500; }
   .migas a:hover { text-decoration: underline; }
@@ -117,11 +118,11 @@ const tipoLabel: Record<string, string> = { descarga: 'Válvula de descarga', ca
   .datos dd { margin: 0; font-weight: 600; }
   .ml { color: var(--af-azul); }
   .recursos { display: grid; gap: 12px; margin-top: 32px; }
-  .recursos a, .rec-off { display: flex; align-items: center; gap: 12px; color: var(--af-azul); font-weight: 600; text-decoration: none; }
+  .recursos a, .rec-off { min-height: 44px; display: flex; align-items: center; gap: 12px; color: var(--af-azul); font-weight: 600; text-decoration: none; }
   .recursos a:hover { text-decoration: underline; }
   .rec-off { color: var(--af-gris); }
   @media (min-width: 960px) {
-    .ficha-in { grid-template-columns: 1.05fr 1fr; gap: 32px 80px; align-items: start; }
+    .ficha-in { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px 80px; align-items: start; }
     .ficha-img { position: sticky; top: 100px; }
   }
   .guias, .rel { margin-top: 28px; }

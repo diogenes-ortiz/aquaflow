@@ -80,10 +80,12 @@ const activo = (h: string) => path.includes('/' + h);
   .publicos a { text-decoration: none; font-size: 14px; font-weight: 600; color: var(--af-azul); padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
   .publicos a:hover, .publicos a[aria-current] { background: var(--af-azul); color: #fff; }
 
-  .menu-btn { margin-left: auto; width: 48px; height: 48px; border: 0; background: var(--af-hielo); border-radius: 50%; display: grid; place-content: center; gap: 6px; cursor: pointer; }
-  .menu-btn span { width: 20px; height: 2px; background: var(--af-azul); border-radius: 2px; transition: transform .25s ease; }
-  .menu-btn[aria-expanded='true'] span:first-child { transform: translateY(4px) rotate(45deg); }
-  .menu-btn[aria-expanded='true'] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .menu-btn { position: relative; margin-left: auto; width: 48px; height: 48px; border: 0; background: var(--af-hielo); border-radius: 50%; cursor: pointer; }
+  .menu-btn span { position: absolute; left: 14px; width: 20px; height: 2px; background: var(--af-azul); border-radius: 2px; transition: transform .25s ease, top .25s ease; }
+  .menu-btn span:first-child { top: 20px; }
+  .menu-btn span:last-child { top: 26px; }
+  .menu-btn[aria-expanded='true'] span:first-child { top: 23px; transform: rotate(45deg); }
+  .menu-btn[aria-expanded='true'] span:last-child { top: 23px; transform: rotate(-45deg); }
   .menu-movil { border-top: 1px solid var(--af-bruma); padding: 12px var(--gutter) 28px; background: #fff; height: calc(100dvh - 76px); overflow: auto; }
   .menu-movil nav { display: grid; }
   .menu-movil nav a { font-size: 26px; font-weight: 600; text-decoration: none; color: var(--af-azul); padding: 14px 0; border-bottom: 1px solid var(--af-bruma); }

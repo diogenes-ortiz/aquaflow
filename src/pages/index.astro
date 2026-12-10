@@ -152,7 +152,7 @@ const problemas = guias.filter(g => g.home);
     </div>
   </section>
   <section class="franja">
-    <Waves opacity={0.12} color="#151754" size={56} />
+    <Waves opacity={0.08} color="#151754" size={90} />
     <div class="wrap franja-in">
       <p><strong>Antes Dealer.</strong> Mismo producto, misma planta, mismo equipo.</p>
       <a class="link" href={u('nuestro-nuevo-nombre')}>Qué cambia</a>
@@ -166,20 +166,21 @@ const problemas = guias.filter(g => g.home);
   .hero-in { position: relative; display: grid; gap: 48px; align-items: center; }
   .hero h1 { color: #fff; }
   .hero-obj { position: relative; display: grid; place-items: center; }
-  .hero-disco { width: min(100%, 520px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f3f6f9 58%, #dfe7ef 100%); display: grid; place-items: center; box-shadow: 0 60px 120px -40px rgba(0,0,0,.55); }
+  .hero-disco { width: min(82%, 520px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f3f6f9 58%, #dfe7ef 100%); display: grid; place-items: center; box-shadow: 0 60px 120px -40px rgba(0,0,0,.55); }
   .hero-disco :global(.hero-img) { width: 92%; height: auto; mix-blend-mode: multiply; transform: rotate(-6deg); animation: flotar 7s ease-in-out infinite; }
   @keyframes flotar { 50% { transform: rotate(-6deg) translateY(-10px); } }
-  .hero-chip { position: absolute; left: 0; bottom: 6%; background: #fff; color: var(--af-azul); border-radius: 16px; padding: 14px 18px; display: grid; text-decoration: none; font-size: 15px; box-shadow: 0 20px 40px -18px rgba(0,0,0,.4); }
+  .hero-chip { position: absolute; left: 0; bottom: 2%; background: #fff; color: var(--af-azul); border-radius: 16px; padding: 14px 18px; display: grid; text-decoration: none; font-size: 15px; box-shadow: 0 20px 40px -18px rgba(0,0,0,.4); }
   .hero-chip-k { font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--af-azul-medio); }
   @media (min-width: 960px) { .hero-in { grid-template-columns: 1.1fr 1fr; } }
 
   /* Cifra */
   .cifra-in { display: grid; gap: 56px; align-items: center; }
   .cifra-grande { font-size: clamp(140px, 26vw, 320px); color: var(--af-azul); margin: 0; position: relative; display: inline-block; }
-  .cifra-hasta { position: absolute; top: 0.1em; left: 0.06em; font-family: var(--font); font-size: 22px; font-weight: 600; letter-spacing: .12em; color: var(--af-azul-medio); }
+  .cifra-hasta { display: block; margin-bottom: 4px; font-family: var(--font); font-size: 22px; font-weight: 600; letter-spacing: .12em; color: var(--af-azul-medio); }
   .cifra-grande .pct { font-size: .5em; vertical-align: top; color: var(--af-verde-agua); margin-left: .04em; -webkit-text-stroke: 0; }
   .cifra-txt { margin-top: 8px; font-weight: 600; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   .cifra-calc { display: grid; gap: 20px; justify-items: start; background: var(--af-hielo); padding: 32px; border-radius: var(--radius); }
+  @media (min-width: 600px) { .cifra-hasta { position: absolute; top: 0.1em; left: 0.06em; margin: 0; } }
   @media (min-width: 960px) { .cifra-in { grid-template-columns: 1.2fr 1fr; } }
 
   /* Encabezados */
@@ -207,14 +208,16 @@ const problemas = guias.filter(g => g.home);
   .planta { overflow: hidden; }
   .planta-in { position: relative; display: grid; gap: 56px; align-items: center; }
   .planta-foto { position: relative; aspect-ratio: 4/5; border-radius: var(--radius); background: var(--af-grad-01); overflow: hidden; display: grid; place-items: end start; padding: 20px; }
-  .cifras { list-style: none; padding: 0; margin: 48px 0; display: grid; gap: 28px; }
+  .cifras { list-style: none; padding: 0; margin: 40px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 20px; }
+  .cifras li:last-child { grid-column: 1 / -1; }
   .cifras li { display: grid; gap: 4px; border-top: 1px solid rgba(255,255,255,.18); padding-top: 18px; }
-  .cifras .cifra { font-size: clamp(40px, 3.8vw, 54px); color: #fff; }
+  .cifras .cifra { font-size: clamp(34px, 3.8vw, 54px); color: #fff; }
+  .cifras li { min-width: 0; }
   .cifras .cifra--txt { font-size: clamp(26px, 2.1vw, 32px); line-height: 1.7; }
   .planta-txt { min-width: 0; }
   .cifras li span:last-child { color: rgba(255,255,255,.78); }
   .planta-pro { color: rgba(255,255,255,.8); margin: 0; }
-  @media (min-width: 960px) { .planta-in { grid-template-columns: 1fr 1.1fr; gap: 96px; } .cifras { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 960px) { .planta-in { grid-template-columns: 1fr 1.1fr; gap: 96px; } .cifras { grid-template-columns: repeat(3, 1fr); } .cifras li:last-child { grid-column: auto; } }
 
   /* Dónde comprar */
   .dc { display: flex; flex-direction: column; gap: 14px; color: var(--af-azul); min-height: 280px; }
