@@ -1,0 +1,26 @@
+---
+// Franja sobre el cambio de marca. El enfoque es siempre el mismo (decisión estratégica, misma empresa);
+// cada página le habla a su público con su propio título y texto.
+import Waves from './Waves.astro';
+import { u } from '../config';
+interface Props { titulo: string; }
+const { titulo } = Astro.props;
+---
+<section class="cm">
+  <Waves opacity={0.08} color="#151754" size={90} />
+  <div class="wrap cm-in">
+    <h2 class="h2">{titulo}</h2>
+    <div>
+      <p><slot /></p>
+      <a class="link" href={u('nuestro-nuevo-nombre')}>Conocé la decisión</a>
+    </div>
+  </div>
+</section>
+<style>
+  .cm { position: relative; overflow: hidden; background: var(--af-verde-agua); color: var(--af-azul); padding: clamp(48px, 7vw, 88px) 0; }
+  .cm-in { position: relative; display: grid; gap: 24px; align-items: center; }
+  .cm h2 { color: var(--af-azul); font-size: clamp(30px, 3.6vw, 50px); text-wrap: balance; }
+  .cm p { margin: 0 0 18px; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.5; max-width: 50ch; font-weight: 500; }
+  .cm .link { border-color: var(--af-azul); color: var(--af-azul); }
+  @media (min-width: 960px) { .cm-in { grid-template-columns: 1fr 1fr; gap: 72px; } }
+</style>

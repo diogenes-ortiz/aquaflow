@@ -22,7 +22,7 @@ export function abrirIntro() {
     <div class="intro-centro intro-nueva">
       <div class="intro-logo">${logoSVG()}</div>
       <h2>Ahora Dealer es Aqua Flow</h2>
-      <p>Crecemos con los mismos dueños, la misma fábrica y la misma calidad.</p>
+      <p>Una decisión estratégica para crecer en nuevos mercados. Mismos dueños, misma fábrica, misma calidad.</p>
       <a href="${u('nuestro-nuevo-nombre')}">Por qué cambiamos</a>
     </div>
     <button class="intro-saltar" type="button" autofocus>${quieto ? 'Entrar' : 'Saltar'}</button>`;

@@ -12,7 +12,7 @@ const activo = (h: string) => path.includes('/' + h);
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <div class="aviso">
   <div class="wrap aviso-in">
-    <span>Dealer ahora es <strong>Aqua Flow</strong>.</span>
+    <span>Dealer ahora es <strong>Aqua Flow</strong><span class="aviso-mas">: una decisión estratégica para crecer</span>.</span>
     <a href={u('nuestro-nuevo-nombre')}>Conocé más <span aria-hidden="true">→</span></a>
   </div>
 </div>
@@ -65,6 +65,7 @@ const activo = (h: string) => path.includes('/' + h);
   .aviso { background: var(--af-azul); color: #fff; font-size: 14px; }
   .aviso-in { display: flex; justify-content: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
   .aviso a { color: var(--af-verde-agua); font-weight: 600; text-decoration: none; }
+  @media (max-width: 719px) { .aviso-mas { display: none; } }
   .aviso a:hover { text-decoration: underline; }
 
   .header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); transition: box-shadow .3s ease; }

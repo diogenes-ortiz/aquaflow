@@ -6,7 +6,7 @@ import { u } from '../config';
 import { todos, categorias, nombreCorto } from '../data/catalogo';
 const core = todos.filter(p => p.core);
 const kit = [
-  { t: 'Cartel “Antes Dealer”', d: 'Para mostrador y vidriera: explica el cambio en una línea.' },
+  { t: 'Cartel “Antes Dealer”', d: 'Para mostrador y vidriera: explica el cambio de marca en una línea.' },
   { t: 'Tabla de equivalencias', d: 'Códigos Dealer y Aqua Flow, lado a lado.' },
   { t: 'Material para redes', d: 'Posteos e historias listos para compartir.' },
   { t: 'Fotos de producto', d: 'Imágenes en alta para tu web o tu tienda online.' },
@@ -18,7 +18,7 @@ const kit = [
     <div class="wrap on-dark head">
       <p class="eyebrow">Para comercios</p>
       <h1 class="h1">Lo que tus<br />clientes piden.</h1>
-      <p class="lead">Catálogo con códigos, material para el cambio de nombre y un contacto comercial directo.</p>
+      <p class="lead">Catálogo con códigos, material para acompañar el cambio de marca y un contacto comercial directo.</p>
       <div class="acciones">
         <a class="btn btn--agua" href="#contacto-comercial">Hablar con un comercial <span class="flecha" aria-hidden="true">→</span></a>
         <a class="btn btn--borde" href="#catalogo">Ver catálogo con códigos</a>
@@ -29,7 +29,9 @@ const kit = [
   <section class="section">
     <div class="wrap">
       <p class="eyebrow">Kit de transición</p>
-      <h2 class="h2">Dealer ahora es Aqua Flow.<br />Te ayudamos a contarlo.</h2>
+      <h2 class="h2">Una marca para crecer.<br />El mismo proveedor.</h2>
+      <p class="lead kit-l">Dealer pasa a ser Aqua Flow por una decisión estratégica: encarar nuevos mercados y nuevas oportunidades. Tu proveedor es el mismo, con los mismos dueños, la misma fábrica, el mismo equipo y los mismos productos. Te damos el material para contarlo en tu negocio.</p>
+      <p><a class="link" href={u('nuestro-nuevo-nombre')}>Conocé la decisión</a></p>
       <div class="grid grid-4 kit">
         {kit.map(k => (
           <div class="card k">
@@ -90,6 +92,7 @@ const kit = [
 </Layout>
 
 <style>
+  .kit-l { max-width: 62ch; }
   .head { position: relative; }
   .kit { margin-top: 48px; }
   .k { display: grid; gap: 10px; align-content: start; justify-items: start; }

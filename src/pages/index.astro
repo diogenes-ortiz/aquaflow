@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Waves from '../components/Waves.astro';
+import Cambio from '../components/Cambio.astro';
 import TankDiagram from '../components/TankDiagram.astro';
 import ProductImg from '../components/ProductImg.astro';
 import Calculadora from '../components/Calculadora.astro';
@@ -156,13 +157,9 @@ const problemas = guias.filter(g => g.home);
       </div>
     </div>
   </section>
-  <section class="franja">
-    <Waves opacity={0.08} color="#151754" size={90} />
-    <div class="wrap franja-in">
-      <p><strong>Antes Dealer.</strong> Mismo producto, misma planta, mismo equipo.</p>
-      <a class="link" href={u('nuestro-nuevo-nombre')}>Qué cambia</a>
-    </div>
-  </section>
+  <Cambio titulo="Dealer ahora es Aqua Flow. Una decisión para crecer.">
+    Es un paso estratégico: salimos a buscar nuevos mercados y nuevas oportunidades con una marca que explica lo que hacemos. Los dueños, la fábrica, el equipo y la calidad son los de siempre.
+  </Cambio>
 </Layout>
 
 <style>
@@ -238,8 +235,4 @@ const problemas = guias.filter(g => g.home);
   /* Dónde comprar */
   .dc { display: flex; flex-direction: column; gap: 14px; color: var(--af-azul); min-height: 280px; }
   .dc h3 { color: var(--af-negro); margin-top: 16px; }
-  .franja { position: relative; overflow: hidden; background: var(--af-verde-agua); color: var(--af-azul); padding: 36px 0; }
-  .franja-in { position: relative; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
-  .franja p { margin: 0; font-size: clamp(20px, 2.4vw, 28px); }
-  .franja .link { border-color: var(--af-azul); }
 </style>

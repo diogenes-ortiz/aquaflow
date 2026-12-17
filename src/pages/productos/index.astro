@@ -47,7 +47,7 @@ const lineaHero = ['Aqua Duo Plus', 'Aqua Stop', 'Eco Flush', 'Eco Plus', 'Aqua 
         <button class="filtro" data-cat="" aria-pressed="true">Todos</button>
         {categorias.filter(c => c.id !== 'bano').map(c => <button class="filtro" data-cat={c.id} aria-pressed="false">{c.corto}</button>)}
       </div>
-      <p class="aviso-dealer" id="aviso-dealer" hidden>Todos los productos Dealer siguen igual, ahora con la marca Aqua Flow. <a class="link" href={u('nuestro-nuevo-nombre')}>Ver equivalencias</a></p>
+      <p class="aviso-dealer" id="aviso-dealer" hidden>La marca creció, los productos son los mismos: todo lo que comprabas como Dealer ahora se llama Aqua Flow. <a class="link" href={u('nuestro-nuevo-nombre')}>Ver equivalencias</a></p>
 
       {categorias.map(c => {
         const items = todos.filter(p => p.categoria === c.id).sort((a, b) => Number(b.destacado) - Number(a.destacado));

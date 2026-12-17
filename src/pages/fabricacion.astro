@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Waves from '../components/Waves.astro';
+import Cambio from '../components/Cambio.astro';
 import { u } from '../config';
 const capacidades = [
   { t: 'Inyección de plástico', d: 'Piezas propias, con control de calidad en cada lote.' },
@@ -9,7 +10,7 @@ const capacidades = [
   { t: 'Armado y empaque', d: 'Producto terminado, listo para góndola.' },
 ];
 ---
-<Layout title="Fabricación" description="Planta propia en Berazategui: inyección, robótica y desarrollo de mecanismos para marcas (OEM).">
+<Layout title="Fabricación" description="Diseño, desarrollo y fabricación nacional en Berazategui: inyección, robótica y desarrollo de mecanismos para marcas (OEM).">
   <section class="page-head section--azul">
     <Waves opacity={0.06} size={150} fade />
     <div class="wrap on-dark head">
@@ -24,7 +25,7 @@ const capacidades = [
       <ul class="cifras">
         <li><span class="cifra">+30</span><span>años de trayectoria</span></li>
         <li><span class="cifra">+3.500</span><span>m² de planta</span></li>
-        <li><span class="cifra">AR</span><span>diseño y fabricación nacional</span></li>
+        <li><span class="cifra">AR</span><span>diseño, desarrollo y fabricación nacional</span></li>
       </ul>
       <div class="fotos">
         <div class="foto f1"><Waves opacity={0.2} color="#57BCBC" size={60} animate={false} /><span class="validar">Foto planta</span></div>
@@ -60,6 +61,10 @@ const capacidades = [
       <a class="btn btn--primario" href={u('contacto?motivo=oem')}>Consultar por desarrollo OEM <span class="flecha" aria-hidden="true">→</span></a>
     </div>
   </section>
+
+  <Cambio titulo="La misma fábrica, con nuevos mercados por delante.">
+    El paso de Dealer a Aqua Flow es una decisión de crecimiento. Se apoya en lo que ya tenemos: diseño, desarrollo y fabricación nacional, con los mismos dueños y el mismo equipo.
+  </Cambio>
 </Layout>
 
 <style>

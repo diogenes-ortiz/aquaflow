@@ -6,16 +6,16 @@ import { u } from '../config';
 import { todos, nombreCorto } from '../data/catalogo';
 const destacados = todos.filter(p => p.destacado && p.core);
 const faq = [
-  { q: '¿Dealer cerró?', a: 'No. Es la misma empresa, con la misma planta en Berazategui y el mismo equipo. Solo cambia el nombre.' },
-  { q: '¿Cambiaron los dueños?', a: 'No. Los dueños son los mismos de siempre.' },
+  { q: '¿Por qué cambian de marca?', a: 'Es una decisión estratégica. Llegó el momento de comprometernos con nuevos desafíos y nuevos mercados, y para encarar esas oportunidades necesitamos una marca que explique lo que hacemos. Es nuestra oportunidad de crecimiento.' },
+  { q: '¿Dealer cerró?', a: 'No. Dealer crece y pasa a llamarse Aqua Flow. Es la misma empresa, con la misma planta en Berazategui y el mismo equipo.' },
+  { q: '¿Cambiaron los dueños?', a: 'No. Los dueños son los mismos, y son quienes tomaron la decisión de dar este paso.' },
   { q: '¿Los productos son los mismos?', a: 'Sí. Mismos productos, misma calidad y, por ahora, los mismos códigos.' },
   { q: '¿Puedo seguir pidiendo con el código Dealer?', a: 'Sí. Todos los códigos Dealer siguen funcionando. En cada ficha de producto vas a ver el código anterior.' },
-  { q: '¿Por qué cambian de nombre?', a: 'Porque llegó el momento de comprometernos con nuevos desafíos y nuevos mercados. Es nuestra oportunidad de crecer, y Aqua Flow dice mejor lo que hacemos: piezas que ahorran agua en cada descarga.' },
   { q: '¿Qué pasa con la garantía de un producto Dealer?', a: 'Sigue vigente igual que antes.' },
 ];
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
-<Layout title="Nuestro nuevo nombre" description="Dealer ahora es Aqua Flow. Qué cambia, qué no y la tabla de equivalencias de códigos." jsonld={faqLd}>
+<Layout title="Nuestro nuevo nombre" description="Dealer ahora es Aqua Flow: una decisión estratégica para crecer en nuevos mercados, con los mismos dueños, fábrica, equipo y productos." jsonld={faqLd}>
   <section class="page-head section--azul nn">
     <Waves opacity={0.07} size={150} />
     <div class="wrap on-dark nn-in">
@@ -25,26 +25,32 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
         <span class="flecha-g" aria-hidden="true"><Icono name="flecha" size={56} /></span>
         <img src={u('brand/wordmark-blanco.svg')} alt="Aqua Flow" width="420" height="164" />
       </div>
-      <p class="lead">Mismo producto, misma planta, mismo equipo. Un nombre que dice lo que hacemos.</p>
+      <h1 class="h2 nn-h">Una decisión estratégica para crecer.</h1>
+      <p class="lead">Una nueva marca para encarar nuevos mercados, con la misma empresa detrás.</p>
       <div class="acciones"><a class="btn btn--agua" href={u('nuestro-nuevo-nombre?desde=dealer')}>Ver el anuncio</a></div>
     </div>
   </section>
 
   <section class="section porque">
-    <div class="wrap porque-in">
-      <h2 class="h2">Cambiamos porque estamos creciendo.</h2>
-      <div>
-        <p>Llegó el momento de comprometernos con nuevos desafíos y nuevos mercados. Es nuestra oportunidad de crecimiento, y queremos encararla con un nombre que cuente lo que hacemos.</p>
-        <p>La empresa es la misma. Los dueños también. Seguimos diseñando, desarrollando y fabricando en la Argentina.</p>
+    <div class="wrap">
+      <div class="porque-in">
+        <h2 class="h2">Por qué ahora</h2>
+        <p>Dealer llegó hasta acá con más de 30 años de fabricación nacional. Para la etapa que viene elegimos una marca que explica lo que hacemos y que puede crecer con nosotros.</p>
+      </div>
+      <div class="grid grid-3 razones">
+        <div><h3 class="h3">Nuevos desafíos</h3><p>Llegó el momento de comprometernos con metas más grandes. El cambio de marca es parte de esa decisión.</p></div>
+        <div><h3 class="h3">Nuevos mercados</h3><p>Queremos llegar a más clientes. Aqua Flow dice de entrada a qué nos dedicamos: piezas que ahorran agua.</p></div>
+        <div><h3 class="h3">Nuevas oportunidades</h3><p>Crecer exige salir a buscarlas. Este es nuestro momento, y lo encaramos con una marca preparada para eso.</p></div>
       </div>
     </div>
   </section>
 
   <section class="section section--hielo">
     <div class="wrap">
+      <h2 class="h2">Crece la marca.<br />La empresa es la misma.</h2>
       <div class="grid grid-2 qc">
         <div class="card no">
-          <h2 class="h3">Qué cambia</h2>
+          <h3 class="h3">Qué cambia</h3>
           <ul>
             <li>El nombre y el logo.</li>
             <li>El empaque, de a poco.</li>
@@ -52,12 +58,12 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
           </ul>
         </div>
         <div class="card si">
-          <h2 class="h3">Qué no cambia</h2>
+          <h3 class="h3">Qué sigue igual</h3>
           <ul>
             <li>Los dueños.</li>
-            <li>Los productos y su calidad.</li>
-            <li>Los códigos.</li>
-            <li>La planta de Berazategui y el equipo.</li>
+            <li>La fábrica de Berazategui y el equipo.</li>
+            <li>Los productos, su calidad y sus códigos.</li>
+            <li>El diseño, el desarrollo y la fabricación nacional.</li>
             <li>Los comercios donde comprás.</li>
           </ul>
         </div>
@@ -101,11 +107,16 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 <style>
   .nn { overflow: hidden; }
   .nn-in { position: relative; }
-  .porque-in { display: grid; gap: 28px; }
-  .porque p { font-size: clamp(19px, 1.7vw, 23px); margin: 0 0 20px; max-width: 48ch; }
-  @media (min-width: 960px) { .porque-in { grid-template-columns: 1fr 1.1fr; gap: 80px; } }
+  .nn-h { color: #fff; margin-top: 28px; max-width: 18ch; text-wrap: balance; }
+  .porque-in { display: grid; gap: 24px; align-items: end; }
+  .porque-in p { font-size: clamp(19px, 1.7vw, 23px); margin: 0; max-width: 48ch; }
+  .razones { margin-top: clamp(40px, 5vw, 64px); gap: 32px; }
+  .razones > div { border-top: 2px solid var(--af-azul); padding-top: 20px; }
+  .razones p { margin: 10px 0 0; color: var(--af-gris); }
+  .qc { margin-top: 40px; }
+  @media (min-width: 960px) { .porque-in { grid-template-columns: 1fr 1.3fr; gap: 80px; } }
   .cambio { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; margin: 12px 0 8px; }
-  .viejo { font-size: clamp(40px, 6vw, 80px); font-weight: 600; color: rgba(255,255,255,.5); text-decoration: line-through; text-decoration-thickness: 3px; }
+  .viejo { font-size: clamp(40px, 6vw, 80px); font-weight: 600; color: rgba(255,255,255,.7); }
   .flecha-g { color: var(--af-verde-agua); }
   .cambio img { width: clamp(220px, 32vw, 420px); height: auto; }
   .qc ul { padding: 0; margin: 20px 0 0; list-style: none; display: grid; gap: 12px; font-size: 19px; }
