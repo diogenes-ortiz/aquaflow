@@ -1,0 +1,45 @@
+---
+// Teaser para la home de dealersa.com.ar (desde la segunda semana de febrero de 2027).
+// Página aislada: no usa el Layout ni nombra la marca nueva.
+import { base } from '../../config';
+---
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Dealer · Próximamente</title>
+    <link rel="icon" href="data:," />
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header>Dealer</header>
+    <main>
+      <div class="gota" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+      <h1>Algo nuevo está por llegar.</h1>
+      <p>Después de más de 30 años, nos preparamos para dar un paso importante. Con la misma fábrica, el mismo equipo y los mismos productos de siempre.</p>
+      <p class="pronto">Próximamente</p>
+    </main>
+    <footer><a href={`${base}transicion`}>Volver a los prototipos</a></footer>
+  </body>
+</html>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; font-family: 'Exo 2', system-ui, sans-serif; background: #0b4f8f; color: #fff; overflow-x: hidden; }
+  header { padding: 28px clamp(20px, 5vw, 48px); font-size: 28px; font-weight: 700; }
+  main { display: grid; place-content: center; justify-items: center; text-align: center; padding: 24px clamp(20px, 5vw, 48px); }
+  h1 { font-size: clamp(38px, min(7vw, 12vh), 88px); line-height: 1.04; letter-spacing: -.015em; margin: 0; max-width: 14ch; text-wrap: balance; }
+  p { font-size: clamp(18px, 1.8vw, 23px); line-height: 1.5; max-width: 44ch; margin: 24px 0 0; text-wrap: pretty; }
+  .pronto { font-weight: 700; font-size: 20px; }
+  footer { padding: 24px; text-align: center; font-size: 15px; }
+  footer a { color: #fff; display: inline-block; padding: 10px; }
+  a:focus-visible { outline: 3px solid #fff; }
+  .gota { position: relative; width: 220px; height: min(150px, 20vh); margin-bottom: 20px; }
+  .gota b { position: absolute; left: 50%; top: 76%; width: 18px; height: 18px; margin: -18px 0 0 -9px; background: #fff; border-radius: 0 50% 50% 50%; opacity: 0; animation: cae 3.2s cubic-bezier(.6,0,.9,.5) infinite; }
+  .gota i { position: absolute; left: 50%; top: 76%; width: 200px; height: 44px; margin: -22px 0 0 -100px; border: 2px solid #fff; border-radius: 50%; opacity: 0; animation: onda 3.2s ease-out infinite; }
+  .gota i:nth-child(2) { animation-delay: .25s; } .gota i:nth-child(3) { animation-delay: .5s; }
+  @keyframes cae { 0% { transform: translateY(-100px) rotate(45deg); opacity: 0; } 8% { opacity: 1; } 24% { transform: translateY(0) rotate(45deg); opacity: 1; } 25%, 100% { transform: translateY(0) rotate(45deg); opacity: 0; } }
+  @keyframes onda { 0%, 23% { transform: scale(.08); opacity: 0; } 26% { opacity: .9; } 80%, 100% { transform: scale(1); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .gota b { animation: none; } .gota i { animation: none; opacity: .5; } .gota i:nth-child(2) { scale: .6; } .gota i:nth-child(3) { scale: .25; } }
+</style>

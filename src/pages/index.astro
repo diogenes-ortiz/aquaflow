@@ -31,6 +31,11 @@ const problemas = guias.filter(g => g.home);
           <a class="btn btn--borde" href={u('productos')}>Ver productos</a>
         </div>
       </div>
+      <a class="pro" href={u('profesionales')}>
+        <span class="pro-ico"><Icono name="tuerca" size={30} /></span>
+        <span class="pro-txt"><strong>¿Sos instalador o plomero?</strong><span>Manuales, compatibilidades y soporte técnico para tus obras.</span></span>
+        <span class="pro-cta"><span class="pro-cta-t">Entrar a Profesionales</span> <span aria-hidden="true">→</span></span>
+      </a>
       <div class="hero-obj">
         <div class="hero-disco">
           <ProductImg file={hero.imagen} alt="Válvula de carga Eco Plus" width={720} eager class="hero-img" />
@@ -123,7 +128,7 @@ const problemas = guias.filter(g => g.home);
           <li><span class="cifra">+3.500</span><span>m² de planta</span></li>
           <li><span class="cifra cifra--txt">Robótica</span><span>e inyección de plástico en planta propia</span></li>
         </ul>
-        <p class="planta-pro">¿Sos instalador o comercio? <a class="link" href={u('profesionales')}>Tenemos un espacio para vos</a></p>
+        <p class="planta-pro">¿Tenés un comercio? <a class="link" href={u('comercios')}>Sumate como distribuidor</a></p>
       </div>
     </div>
   </section>
@@ -162,16 +167,27 @@ const problemas = guias.filter(g => g.home);
 
 <style>
   /* Hero */
-  .hero { overflow: hidden; padding: clamp(56px, 8vw, 110px) 0 clamp(72px, 9vw, 120px); }
-  .hero-in { position: relative; display: grid; gap: 48px; align-items: center; }
-  .hero h1 { color: #fff; }
+  .hero { overflow: hidden; padding: clamp(24px, 4vh, 72px) 0 clamp(24px, 4vh, 64px); }
+  .hero-in { position: relative; display: grid; gap: 24px; align-items: center; }
+  .hero h1 { color: #fff; font-size: clamp(40px, min(7vw, 10vh), 104px); }
+  .hero .lead { max-width: 46ch; }
+  .hero .acciones { margin-top: 28px; }
+  /* Acceso de profesionales: visible apenas se entra */
+  .pro { display: flex; align-items: center; gap: 18px; background: #fff; color: var(--af-azul); text-decoration: none; border-radius: var(--radius); padding: 16px 20px; transition: transform .2s ease; }
+  .pro:hover { transform: translateY(-2px); }
+  .pro-ico { flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px; background: var(--af-hielo); display: grid; place-items: center; }
+  .pro-txt { display: grid; line-height: 1.35; }
+  .pro-txt strong { font-size: 19px; }
+  .pro-txt span { font-size: 16px; color: var(--af-gris); }
+  .pro-cta { margin-left: auto; font-weight: 600; white-space: nowrap; }
+  @media (max-width: 719px) { .pro-cta-t { display: none; } .pro { padding: 14px 16px; gap: 14px; } .pro-txt strong { font-size: 17px; } .pro-txt span { font-size: 15px; } .hero .acciones { margin-top: 22px; } }
   .hero-obj { position: relative; display: grid; place-items: center; }
-  .hero-disco { width: min(82%, 520px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f3f6f9 58%, #dfe7ef 100%); display: grid; place-items: center; box-shadow: 0 60px 120px -40px rgba(0,0,0,.55); }
+  .hero-disco { width: min(82%, 520px, 50vh); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f3f6f9 58%, #dfe7ef 100%); display: grid; place-items: center; box-shadow: 0 60px 120px -40px rgba(0,0,0,.55); }
   .hero-disco :global(.hero-img) { width: 92%; height: auto; mix-blend-mode: multiply; transform: rotate(-6deg); animation: flotar 7s ease-in-out infinite; }
   @keyframes flotar { 50% { transform: rotate(-6deg) translateY(-10px); } }
   .hero-chip { position: absolute; left: 0; bottom: 2%; background: #fff; color: var(--af-azul); border-radius: 16px; padding: 14px 18px; display: grid; text-decoration: none; font-size: 15px; box-shadow: 0 20px 40px -18px rgba(0,0,0,.4); }
   .hero-chip-k { font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--af-azul-medio); }
-  @media (min-width: 960px) { .hero-in { grid-template-columns: 1.1fr 1fr; } }
+  @media (min-width: 960px) { .hero-in { grid-template-columns: 1.25fr 1fr; } .pro { grid-row: 2; grid-column: 1 / -1; } }
 
   /* Cifra */
   .cifra-in { display: grid; gap: 56px; align-items: center; }

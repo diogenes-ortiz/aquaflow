@@ -1,8 +1,9 @@
 ---
 import '../styles/global.css';
+import '../styles/intro.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { u, SITE } from '../config';
+import { u, SITE, INDEXAR } from '../config';
 
 interface Props { title?: string; description?: string; jsonld?: object | object[]; }
 const { title, description = SITE.descripcion, jsonld } = Astro.props;
@@ -26,6 +27,7 @@ const schemas = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) :
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {!INDEXAR && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#151754" />
     <link rel="icon" type="image/svg+xml" href={u('brand/simbolo-azul.svg')} />
@@ -34,6 +36,13 @@ const schemas = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) :
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(u('brand/aquaflow-isologo-azul.png'), Astro.site)} />
     <meta property="og:locale" content="es_AR" />
+    <script is:inline>
+      // Anuncio de marca: tapa la página antes de pintar si se llega desde dealersa.com.ar
+      if (new URLSearchParams(location.search).get('desde') === 'dealer') {
+        document.documentElement.classList.add('intro-on');
+        setTimeout(function () { document.documentElement.classList.remove('intro-on'); }, 5000);
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&family=Exo+2:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -46,6 +55,9 @@ const schemas = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) :
     </main>
     <Footer />
     <script>
+      if (new URLSearchParams(location.search).get('desde') === 'dealer') {
+        import('../scripts/intro').then(m => m.abrirIntro()).catch(() => document.documentElement.classList.remove('intro-on'));
+      }
       const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
       document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     </script>

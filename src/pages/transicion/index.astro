@@ -1,0 +1,63 @@
+---
+// Página interna para mostrar los prototipos de la transición. No está enlazada en el menú.
+import Layout from '../../layouts/Layout.astro';
+import { u } from '../../config';
+import { logoSVG } from '../../scripts/logo-svg';
+import { porCodigo } from '../../data/catalogo';
+const ficha = porCodigo('430562')!;
+---
+<Layout title="Prototipos de la transición" description="Prototipos internos de la transición de Dealer a Aqua Flow.">
+  <section class="page-head"><div class="wrap">
+    <h1 class="h2">De Dealer a Aqua Flow: prototipos</h1>
+    <p class="lead">Página interna para revisar con el equipo. No aparece en el menú.</p>
+  </div></section>
+
+  <section class="wrap bloque">
+    <div><h2 class="h3">Antes: teaser en dealersa.com.ar</h2>
+      <p>Desde la segunda semana de febrero de 2027. Anticipa una novedad sin nombrar la marca nueva.</p></div>
+    <div class="links"><a class="btn btn--primario" href={u('transicion/proximamente')}>Ver el teaser</a></div>
+  </section>
+
+  <section class="wrap bloque">
+    <div><h2 class="h3">El día del cambio: anuncio</h2>
+      <p>Dura 19 segundos, sin sonido, y se puede pausar o saltar. Aparece por cualquier entrada y después deja a la persona en la página que buscaba.</p></div>
+    <div class="links">
+      <a class="btn btn--primario" href={u('?desde=dealer')}>Entrar por la home</a>
+      <a class="btn btn--borde" href={u(`productos/${ficha.slug}?desde=dealer`)}>Entrar por un producto</a>
+    </div>
+  </section>
+
+  <section class="wrap logos-sec">
+    <div class="logos-h"><div><h2 class="h3">Logo animado</h2>
+      <p>El agua entra en diagonal, forma el símbolo y después suben las letras.</p></div>
+      <button class="btn btn--borde" type="button" id="repetir">Repetir animación</button></div>
+    <div class="logos">
+      <figure class="l1"><div set:html={logoSVG()} /><figcaption>Video horizontal</figcaption></figure>
+      <figure class="l2"><div set:html={logoSVG()} /><figcaption>Posteo cuadrado</figcaption></figure>
+      <figure class="l3"><div set:html={logoSVG()} /><figcaption>Historia o reel</figcaption></figure>
+    </div>
+  </section>
+</Layout>
+<script>
+  document.getElementById('repetir')!.addEventListener('click', () => {
+    document.querySelectorAll('.logos .la').forEach(s => s.replaceWith(s.cloneNode(true)));
+  });
+</script>
+<style>
+  .page-head { padding-bottom: 48px; }
+  .bloque { display: grid; gap: 24px; padding-top: 40px; padding-bottom: 40px; }
+  .bloque p, .logos-h p { color: var(--af-gris); margin: 10px 0 0; max-width: 52ch; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn--borde { color: var(--af-azul); }
+  @media (min-width: 960px) { .bloque { grid-template-columns: 1fr 1fr; align-items: center; } }
+  @media (max-width: 600px) { .links .btn { width: 100%; } }
+  .logos-sec { padding-top: 40px; padding-bottom: var(--section); }
+  .logos-h { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: end; }
+  .logos { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+  figure { margin: 0; }
+  figure > div { display: grid; place-items: center; border-radius: var(--radius-s); overflow: hidden; background: var(--af-azul); color: #fff; }
+  figcaption { font-size: 15px; color: var(--af-gris); margin-top: 10px; }
+  .l1 { flex: 16 1 320px; } .l2 { flex: 9 1 180px; } .l3 { flex: 5.06 1 130px; }
+  .l1 > div { aspect-ratio: 16/9; } .l2 > div { aspect-ratio: 1; background: var(--af-hielo); color: var(--af-azul); } .l3 > div { aspect-ratio: 9/16; }
+  .l1 :global(.la) { width: 34%; } .l2 :global(.la) { width: 58%; } .l3 :global(.la) { width: 66%; }
+</style>

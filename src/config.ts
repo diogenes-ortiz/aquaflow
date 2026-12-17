@@ -1,6 +1,9 @@
 // Ajustes generales de la demo.
 export const ENABLE_CART = false; // El cliente no definió si mantiene tienda online.
 
+// Mientras sea demo no se indexa: el cambio de marca todavía no es público. Pasar a true en el lanzamiento.
+export const INDEXAR = false;
+
 export const SITE = {
   nombre: 'Aqua Flow',
   antes: 'Dealer',

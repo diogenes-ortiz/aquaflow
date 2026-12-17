@@ -7,9 +7,10 @@ import { todos, nombreCorto } from '../data/catalogo';
 const destacados = todos.filter(p => p.destacado && p.core);
 const faq = [
   { q: '¿Dealer cerró?', a: 'No. Es la misma empresa, con la misma planta en Berazategui y el mismo equipo. Solo cambia el nombre.' },
+  { q: '¿Cambiaron los dueños?', a: 'No. Los dueños son los mismos de siempre.' },
   { q: '¿Los productos son los mismos?', a: 'Sí. Mismos productos, misma calidad y, por ahora, los mismos códigos.' },
   { q: '¿Puedo seguir pidiendo con el código Dealer?', a: 'Sí. Todos los códigos Dealer siguen funcionando. En cada ficha de producto vas a ver el código anterior.' },
-  { q: '¿Por qué cambian de nombre?', a: 'Porque Aqua Flow dice mejor lo que hacemos: piezas que ahorran agua en cada descarga.' },
+  { q: '¿Por qué cambian de nombre?', a: 'Porque llegó el momento de comprometernos con nuevos desafíos y nuevos mercados. Es nuestra oportunidad de crecer, y Aqua Flow dice mejor lo que hacemos: piezas que ahorran agua en cada descarga.' },
   { q: '¿Qué pasa con la garantía de un producto Dealer?', a: 'Sigue vigente igual que antes.' },
 ];
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
@@ -25,10 +26,21 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
         <img src={u('brand/wordmark-blanco.svg')} alt="Aqua Flow" width="420" height="164" />
       </div>
       <p class="lead">Mismo producto, misma planta, mismo equipo. Un nombre que dice lo que hacemos.</p>
+      <div class="acciones"><a class="btn btn--agua" href={u('nuestro-nuevo-nombre?desde=dealer')}>Ver el anuncio</a></div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section porque">
+    <div class="wrap porque-in">
+      <h2 class="h2">Cambiamos porque estamos creciendo.</h2>
+      <div>
+        <p>Llegó el momento de comprometernos con nuevos desafíos y nuevos mercados. Es nuestra oportunidad de crecimiento, y queremos encararla con un nombre que cuente lo que hacemos.</p>
+        <p>La empresa es la misma. Los dueños también. Seguimos diseñando, desarrollando y fabricando en la Argentina.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--hielo">
     <div class="wrap">
       <div class="grid grid-2 qc">
         <div class="card no">
@@ -42,6 +54,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
         <div class="card si">
           <h2 class="h3">Qué no cambia</h2>
           <ul>
+            <li>Los dueños.</li>
             <li>Los productos y su calidad.</li>
             <li>Los códigos.</li>
             <li>La planta de Berazategui y el equipo.</li>
@@ -52,7 +65,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
     </div>
   </section>
 
-  <section class="section section--hielo">
+  <section class="section">
     <div class="wrap">
       <p class="eyebrow">Equivalencias</p>
       <h2 class="h2">Tu código Dealer<br />sigue siendo el mismo.</h2>
@@ -88,6 +101,9 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 <style>
   .nn { overflow: hidden; }
   .nn-in { position: relative; }
+  .porque-in { display: grid; gap: 28px; }
+  .porque p { font-size: clamp(19px, 1.7vw, 23px); margin: 0 0 20px; max-width: 48ch; }
+  @media (min-width: 960px) { .porque-in { grid-template-columns: 1fr 1.1fr; gap: 80px; } }
   .cambio { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; margin: 12px 0 8px; }
   .viejo { font-size: clamp(40px, 6vw, 80px); font-weight: 600; color: rgba(255,255,255,.5); text-decoration: line-through; text-decoration-thickness: 3px; }
   .flecha-g { color: var(--af-verde-agua); }
@@ -98,7 +114,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
   .no li::before { border: 2px solid var(--af-azul-medio); }
   .si { background: var(--af-azul); color: #fff; border-color: var(--af-azul); }
   .si li::before { background: var(--af-verde-agua); }
-  .tabla-w { margin-top: 40px; background: #fff; border-radius: var(--radius); overflow-x: auto; }
+  .tabla-w { margin-top: 40px; background: #fff; border: 1px solid var(--af-bruma); border-radius: var(--radius); overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; }
   th { text-align: left; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--af-gris); font-weight: 600; padding: 16px 24px; }
   td { padding: 14px 24px; border-top: 1px solid var(--af-bruma); }

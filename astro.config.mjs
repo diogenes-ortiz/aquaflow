@@ -6,5 +6,5 @@ export default defineConfig({
   site: 'https://diogenes-ortiz.github.io',
   base: '/aquaflow/',
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: page => !page.includes('/transicion') })],
 });

@@ -1,0 +1,35 @@
+/* Animación del logo: el agua entra en diagonal, se forma el símbolo y suben las letras */
+.la { display: block; width: 100%; height: auto; overflow: visible; }
+.la-ola { animation: la-ola 1.25s cubic-bezier(.16,.8,.24,1) both; animation-delay: calc(var(--i) * 90ms); }
+.la-letra { transform-box: fill-box; transform-origin: 50% 100%; animation: la-letra .7s cubic-bezier(.2,.9,.25,1) both; animation-delay: calc(950ms + var(--i) * 65ms); }
+.la-fin { animation: la-fin .7s ease both; animation-delay: 1.75s; }
+@keyframes la-ola { from { transform: translate(-290px, -290px); } }
+@keyframes la-letra { from { opacity: 0; transform: translateY(46px) scaleY(.7); } }
+@keyframes la-fin { from { opacity: 0; } }
+
+/* Anuncio "Ahora Dealer es Aqua Flow". Se abre sobre cualquier página con ?desde=dealer */
+html.intro-on::before { content: ''; position: fixed; inset: 0; z-index: 999; background: #151754; }
+.intro { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: #151754; color: #fff; overflow: hidden; transition: opacity .7s ease; }
+.intro::backdrop { background: transparent; }
+.intro.sale { opacity: 0; }
+.intro-esc { position: absolute; inset: 0 0 84px; display: grid; place-content: center; justify-items: center; text-align: center; padding: 24px var(--gutter); visibility: hidden; opacity: 0; transition: opacity .28s ease, visibility .28s; }
+.intro-esc.activa { visibility: visible; opacity: 1; transition-delay: .32s; }
+.intro-esc h2 { font-size: clamp(36px, min(7vw, 12vh), 92px); line-height: 1.04; margin: 0; max-width: 16ch; text-wrap: balance; }
+.intro-esc p { font-size: clamp(19px, 2.2vw, 28px); line-height: 1.4; margin: 22px 0 0; color: rgba(255,255,255,.88); max-width: 36ch; text-wrap: balance; }
+.intro-esc.activa h2, .intro-esc.activa > p { animation: intro-sube .8s cubic-bezier(.2,.8,.2,1) .32s both; }
+.intro-esc.activa > p { animation-delay: .75s; }
+@keyframes intro-sube { from { opacity: 0; transform: translateY(26px); } }
+.intro-igual { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 8px; font-size: clamp(22px, min(3vw, 5vh), 36px); font-weight: 600; }
+.intro-esc.activa .intro-igual li { animation: intro-sube .55s ease both; animation-delay: calc(.75s + var(--i) * .38s); }
+.intro-agua { position: absolute; left: 0; right: 0; bottom: 0; height: var(--nivel, 0%); background: #2a4f72; transition: height 1.8s cubic-bezier(.4,0,.2,1); }
+.intro-agua svg { position: absolute; left: 0; bottom: calc(100% - 1px); width: 200%; max-width: none; height: 34px; color: #2a4f72; animation: intro-mar 7s linear infinite; }
+@keyframes intro-mar { to { transform: translateX(-50%); } }
+.intro-logo { width: min(330px, 62vw, 42vh); }
+.intro-esc:not(.activa) .la * { animation: none; }
+.intro-esc .btn { margin-top: 28px; }
+.intro-ctrl { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 var(--gutter); }
+.intro-ctrl button { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.6); background: #151754; color: #fff; font-weight: 600; font-size: 16px; cursor: pointer; }
+.intro-ctrl button:hover { background: #fff; color: #151754; }
+.intro.pausa * { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) { .intro, .intro-esc, .intro-agua { transition: none; } }
