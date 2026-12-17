@@ -53,6 +53,7 @@ export function abrirIntro() {
 
   document.body.style.overflow = 'hidden';
   d.showModal();
+  try { sessionStorage.setItem('af-anuncio', '1'); } catch {}
   document.documentElement.classList.remove('intro-on');
   // Con movimiento reducido: solo el mensaje final, sin cierre automático
   if (quieto) { pausa.hidden = true; mostrar(esc.length - 1); }

@@ -37,8 +37,12 @@ const schemas = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) :
     <meta property="og:image" content={new URL(u('brand/aquaflow-isologo-azul.png'), Astro.site)} />
     <meta property="og:locale" content="es_AR" />
     <script is:inline>
-      // Anuncio de marca: tapa la página antes de pintar si se llega desde dealersa.com.ar
-      if (new URLSearchParams(location.search).get('desde') === 'dealer') {
+      // Anuncio de marca: se abre al entrar al sitio por cualquier página, una vez por visita (pestaña).
+      // Con ?desde=dealer se abre siempre. En /transicion (prototipos) no aparece solo.
+      var visto = false;
+      try { visto = sessionStorage.getItem('af-anuncio') === '1'; } catch (e) {}
+      if (new URLSearchParams(location.search).get('desde') === 'dealer' || (!visto && !/\/transicion/.test(location.pathname))) {
+        document.documentElement.dataset.anuncio = '1';
         document.documentElement.classList.add('intro-on');
         setTimeout(function () { document.documentElement.classList.remove('intro-on'); }, 5000);
       }
@@ -55,7 +59,7 @@ const schemas = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) :
     </main>
     <Footer />
     <script>
-      if (new URLSearchParams(location.search).get('desde') === 'dealer') {
+      if (document.documentElement.dataset.anuncio) {
         import('../scripts/intro').then(m => m.abrirIntro()).catch(() => document.documentElement.classList.remove('intro-on'));
       }
       const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
