@@ -5,7 +5,7 @@ import Icono from '../../components/Icono.astro';
 import ProductImg from '../../components/ProductImg.astro';
 import { u } from '../../config';
 import { guias } from '../../data/guias';
-import { porCodigo, nombreCorto } from '../../data/catalogo';
+import { porCodigo } from '../../data/catalogo';
 ---
 <Layout title="¿Qué le pasa a tu inodoro?" description="Elegí lo que notás y te decimos qué pieza revisar y cómo arreglarlo paso a paso.">
   <section class="page-head section--hielo">
@@ -48,7 +48,7 @@ import { porCodigo, nombreCorto } from '../../data/catalogo';
                 {g.productos.map(c => porCodigo(c)).filter(Boolean).slice(0, 3).map(p => (
                   <a href={u(`productos/${p!.slug}`)}>
                     <ProductImg file={p!.imagen} alt="" width={140} />
-                    <span>{p!.linea ?? nombreCorto(p!)}</span>
+                    <span>{p!.nombre}</span>
                   </a>
                 ))}
               </div>

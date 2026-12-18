@@ -4,7 +4,7 @@ import ProductImg from '../../components/ProductImg.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import Icono from '../../components/Icono.astro';
 import { u, SITE, ENABLE_CART } from '../../config';
-import { todos, nombreCorto, type Producto } from '../../data/catalogo';
+import { todos, tipoLabel, type Producto } from '../../data/catalogo';
 import { guias } from '../../data/guias';
 
 export function getStaticPaths() {
@@ -20,14 +20,12 @@ const schema = {
   '@type': 'Product',
   name: p.nombre,
   sku: p.codigo,
-  mpn: p.codigoDealer,
   brand: { '@type': 'Brand', name: 'Aqua Flow' },
   category: p.categoriaNombre,
   description: p.descripcion,
 };
-const tipoLabel: Record<string, string> = { descarga: 'Válvula de descarga', carga: 'Válvula de carga', accionamiento: 'Accionamiento', kit: 'Kit completo', deposito: 'Depósito', conexion: 'Conexión / fijación', bano: 'Baño', repuesto: 'Repuesto' };
 ---
-<Layout title={nombreCorto(p) + (p.linea ? ` ${p.linea}` : '')} description={p.descripcion} jsonld={schema}>
+<Layout title={p.nombre} description={p.descripcion} jsonld={schema}>
   <section class="ficha">
     <div class="wrap ficha-in">
       <nav class="migas" aria-label="Migas de pan">
@@ -39,8 +37,7 @@ const tipoLabel: Record<string, string> = { descarga: 'Válvula de descarga', ca
         <span class="validar foto-v">Foto de empaque anterior</span>
       </div>
       <div class="ficha-txt">
-        {p.linea && <p class="eyebrow">Línea {p.linea}</p>}
-        <h1 class="h2">{nombreCorto(p)}</h1>
+        <h1 class="h2">{p.nombre}</h1>
         <p class="desc">{p.descripcion} <span class="validar">Validar texto</span></p>
 
         {p.beneficios.length > 0 && (
@@ -48,8 +45,7 @@ const tipoLabel: Record<string, string> = { descarga: 'Válvula de descarga', ca
         )}
 
         <dl class="datos">
-          <div><dt>Código</dt><dd>{p.codigo}</dd></div>
-          <div><dt>Código Dealer anterior</dt><dd>{p.codigoDealer}</dd></div>
+          <div><dt>Código</dt><dd>{p.codigo} (el mismo de siempre)</dd></div>
           <div><dt>Tipo</dt><dd>{tipoLabel[p.tipo]}</dd></div>
           <div><dt>Compatibilidad</dt><dd>{p.compatibilidad.length ? p.compatibilidad.join(' · ') : <span class="validar">A completar</span>}</dd></div>
           <div><dt>Medidas</dt><dd>{p.medidas ?? <span class="validar">A completar</span>}</dd></div>

@@ -44,11 +44,28 @@ const porLinea = {
     compatibilidad: ['Compatible con la mayoría de los depósitos del mercado'],
   },
   'Aqua Kit': {
-    descripcion: 'Kit completo para el depósito: válvula de carga, válvula de descarga, accionamiento y fijaciones en una sola caja.',
+    descripcion: 'Conjunto completo para el depósito: válvula de carga, válvula de descarga, accionamiento y fijaciones en una sola caja.',
     beneficios: ['Todo lo que hace falta en una caja', 'Flapper regulable', 'Fijación y adaptador incluidos'],
     compatibilidad: ['Adaptable a la mayoría de los depósitos'],
   },
 };
+
+// Definición del cliente (18/12/2026): los códigos se mantienen y los productos quedan solo con su descriptor,
+// sin nombres de línea (Aqua Kit, Aqua Duo, Eco Plus, etc.). El nombre anterior se guarda para el buscador.
+const aMano = {
+  // Sin la línea quedaría igual que el 430552: se distingue por el cable (dato del empaque). Validar.
+  '430562': 'Válvula de Descarga Doble Accionamiento con Cable x 2"',
+  // "Aqua Duo" en el depósito indicaba doble accionamiento. Validar.
+  '470552': 'Depósito de Polietileno para Colgar Doble Accionamiento',
+};
+const descriptor = p => {
+  let n = aMano[p.codigo] ?? p.nombre
+    .replace(/\s*\((Aqua [^)]+)\)/, '')
+    .replace(/\s+(Aqua Duo Plus|Aqua Duo|Aqua Stop|Aqua Viar|Aqua Kit|Eco Flush|Eco Plus|Eco)\b/, '');
+  if (p.categoria === 'linea-aqua') n = n.replace('Conjunto a codo', 'Conjunto a Codo').replace(' acc. ', ', Accionamiento ');
+  return n.replace(/\s+/g, ' ').trim();
+};
+const aSlug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const porCategoria = {
   'valvulas-descarga': 'Válvula de descarga: la pieza que deja salir el agua del depósito cuando apretás el botón.',
@@ -56,7 +73,7 @@ const porCategoria = {
   'accionamientos': 'Accionamiento: el botón o la palanca con la que se activa la descarga.',
   'mochilas-lavatorios': 'Depósito de polietileno liviano, para colgar o para lavatorio.',
   'conexiones-fijaciones': 'Conexión o fijación para instalar el inodoro y el depósito sin pérdidas.',
-  'linea-aqua': 'Kit completo para el depósito del inodoro.',
+  'linea-aqua': 'Conjunto completo para el depósito del inodoro.',
   'bano': 'Accesorio para baño.',
   'repuestos': 'Repuesto original.',
 };
@@ -73,19 +90,18 @@ const productos = src.productos
   .filter(p => p.estado === 'publicar')
   .map(p => {
     const img = imgs.find(f => f.startsWith(p.codigo + '.'));
-    const l = porLinea[p.linea];
-    const linea = p.linea === 'Aqua Kit' ? 'Aqua Kit' : p.linea || null;
+    const l = p.categoria === 'mochilas-lavatorios' ? undefined : porLinea[p.linea];
+    const nombre = descriptor(p);
     return {
-      slug: p.slug,
-      nombre: p.nombre,
-      linea,
-      categoria: p.categoria,
-      categoriaNombre: p.categoria === 'linea-aqua' ? 'Línea Aqua (kits)' : p.categoriaNombre,
+      slug: nombre === p.nombre ? p.slug : aSlug(nombre),
+      nombre,
+      nombreAnterior: nombre === p.nombre ? null : p.nombre,
+      categoria: p.categoria === 'linea-aqua' ? 'conjuntos' : p.categoria,
+      categoriaNombre: p.categoria === 'linea-aqua' ? 'Conjuntos completos' : p.categoriaNombre,
       tipo: tipoPorCategoria[p.categoria],
       core: core(p.categoria),
       destacado: p.destacado,
       codigo: p.codigo,
-      codigoDealer: p.codigoDealer,
       descripcion: l?.descripcion ?? porCategoria[p.categoria],
       beneficios: l?.beneficios ?? [],
       compatibilidad: l?.compatibilidad ?? [],
@@ -98,6 +114,11 @@ const productos = src.productos
     };
   });
 
+for (const k of ['slug', 'nombre']) {
+  const rep = productos.map(p => p[k]).filter((v, i, a) => a.indexOf(v) !== i);
+  if (rep.length) throw new Error(`${k} repetido: ${rep}`);
+}
+
 fs.writeFileSync(new URL('../src/data/productos.json', import.meta.url), JSON.stringify(productos, null, 2));
 console.log('productos', productos.length, 'destacados', productos.filter(p => p.destacado).length, 'core', productos.filter(p => p.core).length);
 
@@ -106,7 +127,7 @@ const filas = [['origen', 'destino'],
   ['/', '/'], ['/shop', '/productos'], ['/contactus', '/contacto'], ['/aboutus', '/fabricacion']];
 src.productos.filter(p => p.estado !== 'excluir').forEach(p => {
   const viejo = new URL(p.urlOrigen).pathname;
-  filas.push([viejo, p.estado === 'publicar' ? `/productos/${p.slug}` : '/productos']);
+  filas.push([viejo, p.estado === 'publicar' ? `/productos/${productos.find(x => x.codigo === p.codigo).slug}` : '/productos']);
 });
 fs.mkdirSync(new URL('../redirecciones/', import.meta.url), { recursive: true });
 fs.writeFileSync(new URL('../redirecciones/dealersa-301.csv', import.meta.url), filas.map(f => f.join(',')).join('\n') + '\n');

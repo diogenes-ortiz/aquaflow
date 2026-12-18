@@ -19,16 +19,16 @@ const mochilas = [['apoyo', 'Apoyada sobre el inodoro'], ['codo', 'Separada, uni
 const caminos = [
   { t: 'Algo anda mal', d: 'Pierde agua, hace ruido o no para de cargar. Decinos qué notás y te mostramos qué pieza revisar.', c: 'Encontrar el problema', h: 'ayuda' },
   { t: 'Quiero gastar menos agua', d: 'Con doble descarga usás poca agua cuando alcanza con poca. Fijate cuánto podrías ahorrar.', c: 'Calcular mi ahorro', h: 'como-funciona#calculadora' },
-  { t: 'Ya sé qué necesito', d: 'Buscá la pieza por nombre o por el código Dealer que figura en la caja anterior.', c: 'Ir a productos', h: 'productos' },
+  { t: 'Ya sé qué necesito', d: 'Buscá la pieza por nombre o por el código de la caja: es el mismo de siempre.', c: 'Ir a productos', h: 'productos' },
 ];
 ---
-<Layout title="Para tu casa" description="Encontrá el kit para tu inodoro en dos preguntas, resolvé una pérdida o calculá cuánta agua podés ahorrar.">
+<Layout title="Para tu casa" description="Encontrá el conjunto para tu inodoro en dos preguntas, resolvé una pérdida o calculá cuánta agua podés ahorrar.">
   <section class="page-head section--azul">
     <Waves opacity={0.06} size={150} fade />
     <div class="wrap on-dark head">
       <h1 class="h1">Tu inodoro,<br />sin vueltas.</h1>
       <p class="lead">Arreglalo, gastá menos agua o renová todo el mecanismo. No hace falta saber de plomería.</p>
-      <div class="acciones"><a class="btn btn--agua" href="#tu-kit">Encontrar mi kit <span class="flecha" aria-hidden="true">→</span></a></div>
+      <div class="acciones"><a class="btn btn--agua" href="#tu-kit">Encontrar mi conjunto <span class="flecha" aria-hidden="true">→</span></a></div>
     </div>
   </section>
 
@@ -45,8 +45,8 @@ const caminos = [
 
   <section class="section section--hielo" id="tu-kit">
     <div class="wrap">
-      <h2 class="h2">Renová todo con un solo kit.</h2>
-      <p class="lead">Mirá tu inodoro y respondé dos preguntas. <span class="validar">Validar con técnica</span></p>
+      <h2 class="h2">Renová todo el mecanismo.</h2>
+      <p class="lead">Mirá tu inodoro, respondé dos preguntas y te mostramos el conjunto que va. <span class="validar">Validar con técnica</span></p>
       <div class="kit">
         <form>
           <fieldset><legend>¿Dónde está el botón?</legend>
@@ -63,9 +63,10 @@ const caminos = [
               <div data-kit={k} hidden={i !== 0}>
                 <div class="res-img"><ProductImg file={p.imagen} alt="" width={420} eager /></div>
                 <div>
-                  <h3 class="h3">Aqua Kit para {t}</h3>
+                  <h3 class="h3">{p.nombre}</h3>
+                  <p>Para {t}.</p>
                   <p>Trae válvula de carga, válvula de descarga, accionamiento y fijaciones. Código {p.codigo}.</p>
-                  <div class="res-acc"><a class="btn btn--primario" href={u(`productos/${p.slug}`)}>Ver el kit</a><a class="link" href={u('donde-comprar')}>Dónde comprarlo</a></div>
+                  <div class="res-acc"><a class="btn btn--primario" href={u(`productos/${p.slug}`)}>Ver el conjunto</a><a class="link" href={u('donde-comprar')}>Dónde comprarlo</a></div>
                 </div>
               </div>
             );
@@ -81,7 +82,7 @@ const caminos = [
       <ol>
         <li><span class="paso-num">1</span><div><h3 class="h3">Sacá la tapa</h3><p>Levantala con cuidado: en algunos modelos el botón va unido.</p></div></li>
         <li><span class="paso-num">2</span><div><h3 class="h3">Sacá una foto del interior</h3><p>Con eso, en el comercio te pueden ayudar a comparar la pieza.</p></div></li>
-        <li><span class="paso-num">3</span><div><h3 class="h3">Anotá el código</h3><p>Si tenés la caja Dealer anterior, el código sirve para buscar el reemplazo.</p></div></li>
+        <li><span class="paso-num">3</span><div><h3 class="h3">Anotá el código</h3><p>Si tenés la caja anterior, buscá con ese código: no cambió.</p></div></li>
       </ol>
     </div>
   </section>

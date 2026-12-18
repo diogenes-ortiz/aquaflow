@@ -8,7 +8,7 @@ import Calculadora from '../components/Calculadora.astro';
 import Icono from '../components/Icono.astro';
 import { u, SITE } from '../config';
 import { guias } from '../data/guias';
-import { porCodigo } from '../data/catalogo';
+import { porCodigo, tipoLabel } from '../data/catalogo';
 
 const hero = porCodigo('417023')!;
 const pasos = [
@@ -39,11 +39,11 @@ const problemas = guias.filter(g => g.home);
       </a>
       <div class="hero-obj">
         <div class="hero-disco">
-          <ProductImg file={hero.imagen} alt="Válvula de carga Eco Plus" width={720} eager class="hero-img" />
+          <ProductImg file={hero.imagen} alt="Válvula de carga" width={720} eager class="hero-img" />
         </div>
         <a class="hero-chip" href={u(`productos/${hero.slug}`)}>
-          <span class="hero-chip-k">Eco Plus</span>
-          <span>Válvula de carga silenciosa</span>
+          <span class="hero-chip-k">Válvula de carga</span>
+          <span>Compacta y silenciosa</span>
         </a>
       </div>
     </div>
@@ -82,7 +82,7 @@ const problemas = guias.filter(g => g.home);
                 <p>{s.texto}</p>
                 <a class="cf-prod" href={u(`productos/${s.p.slug}`)}>
                   <ProductImg file={s.p.imagen} alt="" width={120} />
-                  <span>{s.p.linea ?? 'Accionamiento'} <span aria-hidden="true">→</span></span>
+                  <span>{tipoLabel[s.p.tipo]} <span aria-hidden="true">→</span></span>
                 </a>
               </div>
             </li>

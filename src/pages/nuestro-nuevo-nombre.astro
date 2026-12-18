@@ -3,14 +3,15 @@ import Layout from '../layouts/Layout.astro';
 import Waves from '../components/Waves.astro';
 import Icono from '../components/Icono.astro';
 import { u } from '../config';
-import { todos, nombreCorto } from '../data/catalogo';
-const destacados = todos.filter(p => p.destacado && p.core);
+import { todos } from '../data/catalogo';
+const destacados = todos.filter(p => p.nombreAnterior);
 const faq = [
   { q: '¿Por qué cambian de marca?', a: 'Es una decisión estratégica. Llegó el momento de comprometernos con nuevos desafíos y nuevos mercados, y para encarar esas oportunidades necesitamos una marca que explique lo que hacemos. Es nuestra oportunidad de crecimiento.' },
   { q: '¿Dealer cerró?', a: 'No. Dealer crece y pasa a llamarse Aqua Flow. Es la misma empresa, con la misma planta en Berazategui y el mismo equipo.' },
   { q: '¿Cambiaron los dueños?', a: 'No. Los dueños son los mismos, y son quienes tomaron la decisión de dar este paso.' },
-  { q: '¿Los productos son los mismos?', a: 'Sí. Mismos productos, misma calidad y, por ahora, los mismos códigos.' },
-  { q: '¿Puedo seguir pidiendo con el código Dealer?', a: 'Sí. Todos los códigos Dealer siguen funcionando. En cada ficha de producto vas a ver el código anterior.' },
+  { q: '¿Los productos son los mismos?', a: 'Sí. Mismos productos, misma calidad y mismos códigos.' },
+  { q: '¿Cambian los códigos?', a: 'No. Todos los códigos se mantienen. Podés seguir pidiendo con el mismo código de siempre.' },
+  { q: '¿Qué pasó con nombres como Aqua Kit o Aqua Duo?', a: 'Los productos dejan de usar nombres de línea y pasan a llamarse por lo que son. Por ejemplo: Conjunto Apoyo, Accionamiento Palanca. El producto y el código son los mismos.' },
   { q: '¿Qué pasa con la garantía de un producto Dealer?', a: 'Sigue vigente igual que antes.' },
 ];
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
@@ -53,6 +54,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
           <h3 class="h3">Qué cambia</h3>
           <ul>
             <li>El nombre y el logo.</li>
+            <li>Los nombres de línea: cada producto ahora se llama por lo que es.</li>
             <li>El empaque, de a poco.</li>
             <li>La web: más simple, con ayuda para elegir y arreglar.</li>
           </ul>
@@ -62,7 +64,8 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
           <ul>
             <li>Los dueños.</li>
             <li>La fábrica de Berazategui y el equipo.</li>
-            <li>Los productos, su calidad y sus códigos.</li>
+            <li>Todos los códigos de producto.</li>
+            <li>Los productos y su calidad.</li>
             <li>El diseño, el desarrollo y la fabricación nacional.</li>
             <li>Los comercios donde comprás.</li>
           </ul>
@@ -74,18 +77,19 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
   <section class="section">
     <div class="wrap">
       <p class="eyebrow">Equivalencias</p>
-      <h2 class="h2">Tu código Dealer<br />sigue siendo el mismo.</h2>
+      <h2 class="h2">Los códigos<br />no cambian.</h2>
+      <p class="lead">Estos productos dejan su nombre de línea y quedan con su descripción. Para pedirlos, usá el código de siempre.</p>
       <div class="tabla-w">
         <table>
-          <thead><tr><th scope="col">Código Dealer</th><th scope="col">Código Aqua Flow</th><th scope="col">Producto</th></tr></thead>
+          <thead><tr><th scope="col">Código</th><th scope="col">Antes</th><th scope="col">Ahora</th></tr></thead>
           <tbody>
             {destacados.map(p => (
-              <tr><td>{p.codigoDealer}</td><td><strong>{p.codigo}</strong></td><td><a href={u(`productos/${p.slug}`)}>{p.linea ? `${p.linea} · ` : ''}{nombreCorto(p)}</a></td></tr>
+              <tr><td><strong>{p.codigo}</strong></td><td class="antes">{p.nombreAnterior}</td><td><a href={u(`productos/${p.slug}`)}>{p.nombre}</a></td></tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p class="nota"><span class="validar">Pendiente</span> El cliente todavía no definió si mantiene los códigos. <a class="link" href={u('productos?q=dealer')}>Buscar cualquier código</a></p>
+      <p class="nota">El resto del catálogo conserva su nombre y su código. <a class="link" href={u('productos')}>Ver todos los productos</a></p>
     </div>
   </section>
 
@@ -129,6 +133,8 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
   table { width: 100%; border-collapse: collapse; }
   th { text-align: left; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--af-gris); font-weight: 600; padding: 16px 24px; }
   td { padding: 14px 24px; border-top: 1px solid var(--af-bruma); }
+  .antes { color: var(--af-gris); }
+  @media (max-width: 719px) { th, td { padding: 12px 14px; font-size: 15px; } th { font-size: 12px; } table { min-width: 560px; } }
   td a { color: var(--af-negro); }
   .nota { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; color: var(--af-gris); }
   .faq-w { display: grid; gap: 40px; }

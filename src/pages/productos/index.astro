@@ -3,34 +3,35 @@ import Layout from '../../layouts/Layout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import ProductImg from '../../components/ProductImg.astro';
 import { u } from '../../config';
-import { todos, categorias, nombreCorto } from '../../data/catalogo';
+import { categorias, porCodigo, tipoLabel, todos } from '../../data/catalogo';
 
-const destacados = todos.filter(p => p.destacado && p.core);
-// Una por línea para la fila de líneas con nombre propio
-const lineaHero = ['Aqua Duo Plus', 'Aqua Stop', 'Eco Flush', 'Eco Plus', 'Aqua Viar'].map(l => todos.find(p => p.linea === l && p.destacado)!).filter(Boolean);
+const destacados = [
+  ['430562', 'Doble accionamiento'], ['430752', 'Interrumpible'], ['430222', 'Flapper regulable'],
+  ['417023', 'Compacta y silenciosa'], ['412020', 'Altura regulable'],
+].map(([c, d]) => ({ p: porCodigo(c)!, d }));
 ---
-<Layout title="Productos" description="Válvulas de descarga, válvulas de carga, kits y accesorios para el depósito del inodoro. Buscá por nombre o por el código Dealer de siempre.">
+<Layout title="Productos" description="Válvulas de descarga, válvulas de carga, conjuntos y accesorios para el depósito del inodoro. Buscá por nombre o por el código de siempre.">
   <section class="page-head section--hielo">
     <div class="wrap">
       <p class="eyebrow">Productos</p>
       <h1 class="h1">Todo para<br />el depósito.</h1>
-      <p class="lead">Buscá por nombre, por línea o con el código Dealer de siempre.</p>
+      <p class="lead">Buscá por nombre o por código. Los códigos son los mismos de siempre.</p>
       <form class="buscar" role="search" onsubmit="return false">
         <label class="visually-hidden" for="q">Buscar productos</label>
-        <input id="q" type="search" placeholder="Ej.: Aqua Duo, válvula de carga, 470312" autocomplete="off" />
+        <input id="q" type="search" placeholder="Ej.: palanca, válvula de carga, 470312" autocomplete="off" />
       </form>
     </div>
   </section>
 
   <section class="section lineas-sec" id="lineas">
     <div class="wrap">
-      <h2 class="h3">Líneas</h2>
+      <h2 class="h3">Destacados</h2>
       <div class="lineas">
-        {lineaHero.map(p => (
+        {destacados.map(({ p, d }) => (
           <a class="linea" href={u(`productos/${p.slug}`)}>
             <ProductImg file={p.imagen} alt="" width={260} />
-            <span class="linea-n">{p.linea}</span>
-            <span class="linea-d">{p.tipo === 'carga' ? 'Válvula de carga' : 'Válvula de descarga'}</span>
+            <span class="linea-n">{d}</span>
+            <span class="linea-d">{tipoLabel[p.tipo]}</span>
           </a>
         ))}
       </div>
@@ -47,7 +48,7 @@ const lineaHero = ['Aqua Duo Plus', 'Aqua Stop', 'Eco Flush', 'Eco Plus', 'Aqua 
         <button class="filtro" data-cat="" aria-pressed="true">Todos</button>
         {categorias.filter(c => c.id !== 'bano').map(c => <button class="filtro" data-cat={c.id} aria-pressed="false">{c.corto}</button>)}
       </div>
-      <p class="aviso-dealer" id="aviso-dealer" hidden>La marca creció, los productos son los mismos: todo lo que comprabas como Dealer ahora se llama Aqua Flow. <a class="link" href={u('nuestro-nuevo-nombre')}>Ver equivalencias</a></p>
+      <p class="aviso-dealer" id="aviso-dealer" hidden>La marca creció, los productos son los mismos: todo lo que comprabas como Dealer ahora es Aqua Flow, con el mismo código. <a class="link" href={u('nuestro-nuevo-nombre')}>Ver equivalencias</a></p>
 
       {categorias.map(c => {
         const items = todos.filter(p => p.categoria === c.id).sort((a, b) => Number(b.destacado) - Number(a.destacado));

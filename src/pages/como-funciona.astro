@@ -5,7 +5,7 @@ import Calculadora from '../components/Calculadora.astro';
 import ProductImg from '../components/ProductImg.astro';
 import Waves from '../components/Waves.astro';
 import { u } from '../config';
-import { porCodigo } from '../data/catalogo';
+import { porCodigo, tipoLabel } from '../data/catalogo';
 
 const piezas = [
   { id: 'boton', n: 1, nombre: 'El botón', sub: 'Accionamiento', texto: 'Es lo único que ves. Puede ir arriba, al costado o ser una palanca. En los de doble descarga, el chico larga menos agua y el grande, la descarga completa.', p: porCodigo('420232')! },
@@ -43,7 +43,7 @@ const piezas = [
               <p>{x.texto}</p>
               <a class="pieza-prod" href={u(`productos/${x.p.slug}`)}>
                 <ProductImg file={x.p.imagen} alt="" width={120} />
-                Ver {x.p.linea ?? 'accionamientos'} <span aria-hidden="true">→</span>
+                Ver {tipoLabel[x.p.tipo].toLowerCase()} <span aria-hidden="true">→</span>
               </a>
             </div>
           </li>

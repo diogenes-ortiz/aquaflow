@@ -5,12 +5,12 @@ import Cambio from '../components/Cambio.astro';
 import Icono from '../components/Icono.astro';
 import ProductImg from '../components/ProductImg.astro';
 import { u, SITE } from '../config';
-import { todos, nombreCorto } from '../data/catalogo';
+import { todos, tipoLabel } from '../data/catalogo';
 const fichas = todos.filter(p => p.destacado && p.core).slice(0, 8);
 const recursos = [
   { ico: 'descarga-archivo', t: 'Fichas técnicas y manuales', d: 'Todos los manuales de instalación en PDF, por código.' },
   { ico: 'tuerca', t: 'Compatibilidades', d: 'Qué válvula va en cada depósito y con qué accionamiento.' },
-  { ico: 'video', t: 'Videos de instalación', d: 'Paso a paso cortos para cada línea.' },
+  { ico: 'video', t: 'Videos de instalación', d: 'Paso a paso cortos para cada tipo de pieza.' },
   { ico: 'chat', t: 'Soporte técnico directo', d: 'Un canal de WhatsApp para consultas de obra.' },
 ];
 ---
@@ -50,7 +50,7 @@ const recursos = [
         {fichas.map(p => (
           <li>
             <ProductImg file={p.imagen} alt="" width={120} />
-            <div class="t-n"><strong>{p.linea ?? nombreCorto(p)}</strong><span>{nombreCorto(p)}</span></div>
+            <div class="t-n"><strong>{p.nombre}</strong><span>{tipoLabel[p.tipo]}</span></div>
             <span class="t-c">Cód. {p.codigo}</span>
             <a class="t-d" href={p.manualPdf} target="_blank" rel="noopener"><Icono name="descarga-archivo" size={22} /> PDF</a>
           </li>
